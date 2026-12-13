@@ -1,0 +1,49 @@
+name: Deploy
+
+# Merging to main deploys production, and so does pushing a v* tag.
+# Manual runs can deploy production, and run setup, rollback or an accessory reboot too.
+# The deploy logic lives in chptrs-platform's kamal-deploy.yml, pinned to a tag:
+# a fix moves the tag, a breaking change becomes v2 and this file moves across.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: "Where to deploy"
+        type: choice
+        options: [production]
+        default: production
+      command:
+        description: "Kamal command: setup (first deploy to that destination only), deploy, rollback, or accessory-reboot"
+        type: choice
+        options: [deploy, setup, rollback, accessory-reboot]
+        default: deploy
+      version:
+        description: "For rollback: the commit SHA to roll back to"
+        required: false
+      accessory:
+        description: "For accessory-reboot: the accessory's name in config/deploy.yml"
+        required: false
+
+jobs:
+  # Pushes run the app's CI first and deploy only if it passes. Manual runs
+  # (setup, deploy, rollback, accessory-reboot) skip it. ci.yml needs `workflow_call:` in its triggers.
+  ci: # CHANGE: remove this job, and the needs and if lines of deploy, if the app has no ci.yml
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    if: ${{ !cancelled() && (needs.ci.result == 'success' || needs.ci.result == 'skipped') }}
+    uses: chptrs-tech/chptrs-platform/.github/workflows/kamal-deploy.yml@v1
+    permissions:
+      contents: read
+      packages: write
+    with:
+      kind: bun
+      staging: false
+      secret-names: "DATABASE_URL CRYPTO_PEPPER"   # CHANGE: every name in env.secret
+    secrets: inherit
