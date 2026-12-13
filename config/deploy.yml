@@ -38,16 +38,9 @@ env:
   clear:
     NODE_ENV: production
     PORT: 3000
-    APP_NAME: alexprice-site
     APP_URL: https://alexprice.dev
-    EMAIL_PROVIDER: console                # CHANGE to resend for real email
-    FROM_EMAIL: noreply@alexprice.dev
-    FROM_NAME: alexprice-site
     TRUST_PROXY: "true"                    # kamal-proxy sets X-Forwarded-For
-    # ALLOW_INDEXING: "true"               # Production client sites only
-  secret:
-    - DATABASE_URL     # postgres://<client>:<password>@172.30.0.1:5432/<client>
-    - CRYPTO_PEPPER
+    # ALLOW_INDEXING: "true"               # Off on Railway too: set it to let search engines in
 
 # Old containers are kept so `kamal rollback <version>` can switch back.
 retain_containers: 5

@@ -1,0 +1,171 @@
+# Copied from chptrs-tech/chptrs-platform's kamal-deploy.yml at v1 (07a5cdf).
+# That repo is private to the chptrs-tech organisation, so a repo under
+# alexpricedev can't call it; this copy changes only when it is updated
+# from there (platform RUNBOOK, "opt one app out").
+#
+name: Kamal deploy
+
+# The shared deploy workflow for every app. An app's .github/workflows/deploy.yml
+# calls it pinned to a tag (@v1) and passes `secrets: inherit`.
+#
+# Merging to main deploys staging (or production, when the app has no staging).
+# Pushing a v* tag deploys production. Manual runs can target either, and run
+# setup or rollback too.
+#
+# The caller owns the triggers, the dispatch inputs and the CI gate: a called
+# workflow can't declare them. Dispatch inputs are read from
+# github.event.inputs, because `inputs` here is this workflow's own.
+
+on:
+  workflow_call:
+    inputs:
+      kind:
+        description: "bun (an app with a database and secrets) or static (a Caddy site)"
+        type: string
+        default: bun
+      staging:
+        description: "Whether the app has a staging destination. Without one, main deploys production."
+        type: boolean
+        default: false
+      secret-names:
+        description: "Space-separated secret names exported to Kamal (bun apps only). Each must also be in .kamal/secrets-common."
+        type: string
+        default: "DATABASE_URL CRYPTO_PEPPER"
+      server-certificate:
+        description: "The app's name in apps.json if it has a `certificate`: production reads it from the server as TLS_CERTIFICATE_PEM and TLS_PRIVATE_KEY_PEM. Empty otherwise."
+        type: string
+        default: ""
+
+# One deploy at a time per destination. Pushes to main and tags never run
+# side by side with another deploy to the same place.
+concurrency:
+  group: deploy-${{ github.event.inputs.destination || (github.ref_type == 'tag' && 'production') || (inputs.staging && 'staging' || 'production') }}
+  cancel-in-progress: false
+
+jobs:
+  target:
+    runs-on: ubuntu-latest
+    outputs:
+      destination: ${{ steps.pick.outputs.destination }}
+    steps:
+      - id: pick
+        env:
+          MAIN_DEPLOYS_TO: ${{ inputs.staging && 'staging' || 'production' }}
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          CHOSEN: ${{ github.event.inputs.destination }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then dest="$CHOSEN"
+          elif [ "$REF_TYPE" = tag ]; then dest=production
+          else dest="$MAIN_DEPLOYS_TO"
+          fi
+          echo "Deploying to $dest"
+          echo "destination=$dest" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: target
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Secrets set on the GitHub environment (staging or production) override
+    # repo-level secrets of the same name, so staging gets its own
+    # DATABASE_URL and CRYPTO_PEPPER while sharing the deploy key and Tailscale.
+    environment: ${{ needs.target.outputs.destination }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install Kamal
+        run: gem install kamal --no-document
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Join tailnet
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      # Exports each name in secret-names for the Kamal step. Reads them from
+      # the inherited secrets, so no input is needed per secret.
+      - name: Export the app's secrets
+        if: inputs.kind == 'bun'
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          SECRET_NAMES: ${{ inputs.secret-names }}
+        run: |
+          for name in $SECRET_NAMES; do
+            value=$(jq -r --arg n "$name" '.[$n] // empty' <<< "$SECRETS_JSON")
+            [ -n "$value" ] || { echo "::error::Secret $name isn't set"; exit 1; }
+            # One mask per line: add-mask takes a single line.
+            while IFS= read -r line; do
+              [ -z "$line" ] || echo "::add-mask::$line"
+            done <<< "$value"
+            delim="EOF_$(openssl rand -hex 16)"
+            {
+              echo "$name<<$delim"
+              echo "$value"
+              echo "$delim"
+            } >> "$GITHUB_ENV"
+          done
+
+      # The server issues this app's certificate (modules/certificates.nix), and
+      # renews it there, so every deploy reads the current one rather than
+      # keeping a copy in GitHub that would put an old certificate back.
+      - name: Read the server's certificate
+        if: inputs.server-certificate != '' && needs.target.outputs.destination == 'production'
+        env:
+          APP: ${{ inputs.server-certificate }}
+        run: |
+          [[ "$APP" =~ ^[a-z][a-z0-9_-]*$ ]] || { echo "::error::server-certificate must be an app name"; exit 1; }
+          export_file() {
+            value=$(ssh -o StrictHostKeyChecking=accept-new deploy@chptrs-1 cat "/var/lib/acme/$APP/$2")
+            [ -n "$value" ] || { echo "::error::No $2 for $APP on chptrs-1"; exit 1; }
+            while IFS= read -r line; do
+              [ -z "$line" ] || echo "::add-mask::$line"
+            done <<< "$value"
+            delim="EOF_$(openssl rand -hex 16)"
+            { echo "$1<<$delim"; echo "$value"; echo "$delim"; } >> "$GITHUB_ENV"
+          }
+          export_file TLS_CERTIFICATE_PEM fullchain.pem
+          export_file TLS_PRIVATE_KEY_PEM key.pem
+
+      - name: Run Kamal
+        env:
+          KAMAL_REGISTRY_USERNAME: ${{ github.actor }}
+          KAMAL_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          DESTINATION: ${{ needs.target.outputs.destination }}
+          COMMAND: ${{ github.event.inputs.command || 'deploy' }}
+          # Not VERSION: Kamal reads that as the image tag, so an empty value breaks the build.
+          ROLLBACK_VERSION: ${{ github.event.inputs.version }}
+          ACCESSORY: ${{ github.event.inputs.accessory }}
+        run: |
+          # Production is Kamal's default (no destination), so its containers
+          # keep the names they've always had. Staging uses config/deploy.staging.yml.
+          dest=()
+          if [ "$DESTINATION" = staging ]; then dest=(-d staging); fi
+          case "$COMMAND" in
+            setup)    kamal setup "${dest[@]}" ;;
+            deploy)   kamal deploy "${dest[@]}" ;;
+            rollback)
+              [ -n "$ROLLBACK_VERSION" ] || { echo "::error::rollback needs the version input (a full commit SHA)"; exit 1; }
+              kamal rollback "${dest[@]}" "$ROLLBACK_VERSION" ;;
+            # Accessories aren't touched by deploy, so a new image or secret for
+            # one lands only through this. Run here rather than from a Mac so the
+            # server pulls with this job's fresh registry login: the one it keeps
+            # from the last deploy has expired.
+            accessory-reboot)
+              [[ "$ACCESSORY" =~ ^[a-z][a-z0-9_-]*$ ]] || { echo "::error::accessory-reboot needs the accessory input (its name in config/deploy.yml)"; exit 1; }
+              kamal accessory reboot "$ACCESSORY" "${dest[@]}" ;;
+            *) echo "::error::Unknown command: $COMMAND"; exit 1 ;;
+          esac

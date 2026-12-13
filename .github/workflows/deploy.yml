@@ -31,19 +31,21 @@ on:
 jobs:
   # Pushes run the app's CI first and deploy only if it passes. Manual runs
   # (setup, deploy, rollback, accessory-reboot) skip it. ci.yml needs `workflow_call:` in its triggers.
-  ci: # CHANGE: remove this job, and the needs and if lines of deploy, if the app has no ci.yml
+  ci:
     if: github.event_name == 'push'
     uses: ./.github/workflows/ci.yml
 
   deploy:
     needs: ci
     if: ${{ !cancelled() && (needs.ci.result == 'success' || needs.ci.result == 'skipped') }}
-    uses: chptrs-tech/chptrs-platform/.github/workflows/kamal-deploy.yml@v1
+    # A copy of chptrs-platform's shared workflow: that repo is private to its
+    # organisation, so this repo can't call it (kamal-deploy.yml says more).
+    uses: ./.github/workflows/kamal-deploy.yml
     permissions:
       contents: read
       packages: write
     with:
       kind: bun
       staging: false
-      secret-names: "DATABASE_URL CRYPTO_PEPPER"   # CHANGE: every name in env.secret
+      secret-names: ""   # The site reads no secrets
     secrets: inherit
