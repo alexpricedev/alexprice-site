@@ -1,0 +1,46 @@
+# Kamal deploy config for this app on the shared CHPTRS server.
+# Change the values marked CHANGE.
+
+service: alexprice-site
+image: alexpricedev/alexprice-site
+
+servers:
+  web:
+    - chptrs-1                     # The server's Tailscale name (or its 100.x address)
+
+ssh:
+  user: deploy
+  # Skip ssh_config. macOS's sets Ciphers and MACs with the `^` prefix, which
+  # Kamal's Net::SSH can't parse, so a Kamal command run from a Mac fails with
+  # "could not settle on hmac_client algorithm". CI doesn't need the config.
+  config: false
+
+proxy:
+  ssl: true
+  host: alexprice.dev
+  app_port: 3000
+  healthcheck:
+    path: /health
+    interval: 3
+    timeout: 3
+
+registry:
+  server: ghcr.io
+  username:
+    - KAMAL_REGISTRY_USERNAME
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
+
+env:
+  clear:
+    NODE_ENV: production
+    PORT: 3000
+    APP_URL: https://alexprice.dev
+    TRUST_PROXY: "true"                    # kamal-proxy sets X-Forwarded-For
+    # ALLOW_INDEXING: "true"               # Off on Railway too: set it to let search engines in
+
+# Old containers are kept so `kamal rollback <version>` can switch back.
+retain_containers: 5

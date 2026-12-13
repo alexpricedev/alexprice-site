@@ -1,0 +1,17 @@
+.git
+.github
+.husky
+.claude
+.conductor
+.context
+.kamal
+.railway
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+runbooks
+ux
+*.md
