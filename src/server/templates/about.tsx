@@ -71,8 +71,8 @@ export const About = () => (
             Ecologi
           </a>
           , the climate action platform, and was its CTO. Our best year brought
-          in £20M, our community has funded 95 million trees, and in 2022 we
-          made LinkedIn’s top 10 UK startups, alongside Monzo and Revolut.
+          in £20M, our community has funded over 100 million trees, and in 2022
+          we made LinkedIn’s top 10 UK startups, alongside Monzo and Revolut.
         </p>
       </section>
 
