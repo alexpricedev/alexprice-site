@@ -85,10 +85,6 @@ body[data-page="home"] {
   --built: 8.5;
 }
 
-.software {
-  display: contents;
-}
-
 .word {
   position: absolute;
   font-weight: 900;
@@ -189,8 +185,9 @@ body[data-page="home"] {
   outline-color: var(--ink);
 }
 
-/* A phone gets the same words stacked, at fixed widths: nothing hovers. */
-@media (max-width: 900px) {
+/* A phone, or any screen taller than it is wide, gets the same words stacked, at
+   fixed widths: nothing resizes. The wide picture would leave a tall one half empty. */
+@media (max-width: 900px), (max-aspect-ratio: 1 / 1) {
   .landing {
     container-type: inline-size;
     height: auto;
