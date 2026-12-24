@@ -55,7 +55,7 @@ describe("About", () => {
 
   test("tells the Ecologi and travelling story, with every photo described", () => {
     expect(html).toContain('href="https://ecologi.com"');
-    expect(html).toContain("Zero to £20M ARR");
+    expect(html).toContain("Zero to £20M<");
     expect(html).toContain("Now I travel full time");
     expect(html.match(/<img/g)).toHaveLength(2);
     expect(html.match(/ alt="[^"]+"/g)).toHaveLength(2);

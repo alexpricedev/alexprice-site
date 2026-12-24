@@ -30,7 +30,7 @@ const RIDE_ROUTE =
 export const About = () => (
   <Layout
     title="About Alex Price"
-    description="Alex Price co-founded Ecologi and took it from zero to £20M ARR. Now he coaches, builds side projects and travels full time."
+    description="Alex Price co-founded Ecologi and took it from zero to £20M a year. Now he coaches, builds side projects and travels full time."
     page="about"
     canonicalPath="/about"
   >
@@ -62,11 +62,12 @@ export const About = () => (
       </figure>
 
       <section className="story">
-        <h2 className="fitted scaled">Zero to £20M ARR</h2>
+        <h2 className="fitted scaled">Zero to £20M</h2>
         <p className="lead">
           I co-founded <a href="https://ecologi.com">Ecologi</a>, the climate
-          action platform, and was its CTO. We reached 18,000 business customers
-          and LinkedIn’s list of the UK’s top startups in 2022. Then I exited.
+          action platform, and was its CTO. Our best year brought in £20M. We
+          reached 18,000 business customers and LinkedIn’s list of the UK’s top
+          startups in 2022. Then I exited.
         </p>
       </section>
 
