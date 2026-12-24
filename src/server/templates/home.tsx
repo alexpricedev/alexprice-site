@@ -1,9 +1,9 @@
-import { LandingLayout } from "@server/components/layouts";
+import { Layout } from "@server/components/layouts";
 
 // One screen, and no client JavaScript: the words resize on hover in CSS alone
 // (pages/home.css). The source order is the reading order on a phone.
 export const Home = () => (
-  <LandingLayout title="Alex Price" page="home" canonicalPath="/">
+  <Layout title="Alex Price" page="home" canonicalPath="/">
     <main className="landing">
       <div className="poster">
         <h1 className="signature">Alex Price</h1>
@@ -40,5 +40,5 @@ export const Home = () => (
         </section>
       </div>
     </main>
-  </LandingLayout>
+  </Layout>
 );

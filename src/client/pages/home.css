@@ -33,16 +33,6 @@
   initial-value: 12;
 }
 
-body[data-page="home"] {
-  --ground: #d6d6d6;
-  --ink: #111111;
-  background: var(--ground);
-  color: var(--ink);
-  font-family: Anybody, "Arial Black", sans-serif;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
 .landing {
   position: relative;
   overflow: hidden;
@@ -142,8 +132,6 @@ body[data-page="home"] {
 .offer {
   position: absolute;
   bottom: 2.2cqw;
-  padding: 0;
-  border: 0;
   font-size: max(15px, 1.33cqw);
 }
 
@@ -159,7 +147,6 @@ body[data-page="home"] {
 
 .offer h2 {
   margin: 0 0 0.25em;
-  font-family: inherit;
   font-size: 1.42em;
   font-weight: 900;
   line-height: 1.1;
@@ -168,21 +155,6 @@ body[data-page="home"] {
 .offer p {
   margin: 0 0 0.6em;
   text-wrap: pretty;
-}
-
-.offer a {
-  font-weight: 800;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-}
-
-.offer a:hover {
-  background: var(--ink);
-  color: #ffffff;
-}
-
-.offer a:focus-visible {
-  outline-color: var(--ink);
 }
 
 /* A phone, or any screen taller than it is wide, gets the same words stacked, at

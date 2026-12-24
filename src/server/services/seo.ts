@@ -40,7 +40,7 @@ export const SITE_DESCRIPTION =
 // Public, indexable routes included in the sitemap. Kept in sync with the route
 // table in routes/app.tsx by a drift test, so a new page can't silently go
 // unlisted.
-export const SITEMAP_PATHS = ["/", "/software-factory"] as const;
+export const SITEMAP_PATHS = ["/"] as const;
 
 // Absolute URL for a site-relative path. Exported so llms-txt.ts resolves against
 // the same origin rather than keeping its own copy of this line.
@@ -123,7 +123,7 @@ export const buildRobotsTxt = (): string => {
 
 // Web app manifest. `name`/`short_name` follow SITE_NAME so a rename is one edit.
 // The app opens on the home page, so the colours match its background (--ground in
-// home.css, LANDING_THEME in layouts.tsx). The 512px icon doubles as the maskable
+// base.css, THEME_COLOR in layouts.tsx). The 512px icon doubles as the maskable
 // icon.
 export const buildWebManifest = (): string =>
   JSON.stringify({

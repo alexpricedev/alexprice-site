@@ -1,12 +1,11 @@
 # alexprice-site
 
 Alex Price's personal site: a one-screen home page that points to CHPTRS and to his
-coaching, and a "what is a software factory" explainer. Both are server-rendered
-from Preact JSX on Bun.
+coaching, server-rendered from Preact JSX on Bun. It ships no client JavaScript.
 
 There is no database, no auth and no forms. Requests flow route → controller →
 template, and the only state is the request itself. The interesting parts are the
-animated SVG diagram, the SEO artefacts (canonical, Open Graph, JSON-LD,
+home page's type, fitted in CSS (`src/client/pages/home.css`), the SEO artefacts (canonical, Open Graph, JSON-LD,
 `sitemap.xml`, `robots.txt`, `llms.txt`, `security.txt`, `site.webmanifest`) and
 the hardening around them: a strict Content Security Policy, centralised
 security headers and response compression.
@@ -15,7 +14,7 @@ security headers and response compression.
 
 ```bash
 bun install
-bun run dev      # builds the bundles, then watches client, server and CSS
+bun run dev      # builds the CSS, then watches it and the server
 ```
 
 The port comes from `PORT` in `.env` (see `.env.example`). In a Conductor
@@ -26,8 +25,8 @@ workspace's own port so several workspaces can run at once.
 
 | Script | What it does |
 | --- | --- |
-| `bun run dev` | Build once, then watch and reload the client bundle, the server and the CSS |
-| `bun run build` | Production build of the client JS and CSS into `dist/assets` |
+| `bun run dev` | Build once, then watch and reload the server and the CSS |
+| `bun run build` | Production build of the CSS into `dist/assets` |
 | `bun run start` | Run the server without the dev watchers |
 | `bun run test` | The suite (`bun test --isolate src`) |
 | `bun run check` | Lint (Biome) + typecheck (`bun check`) |
@@ -43,15 +42,13 @@ src/
     main.ts                 Bun.serve, the route table, boot
     routes/app.tsx          every route the site answers
     controllers/app/        one controller per route
-      home.tsx  software-factory.tsx
+      home.tsx
       robots-txt.ts  sitemap.ts  llms-txt.ts  security-txt.ts  webmanifest.ts
     templates/
       home.tsx              the home page
-      software-factory.tsx  the explainer
       error.tsx             404 / 500 / 503
     components/
-      layouts.tsx           <head> and chrome (LandingLayout, Layout, ErrorLayout)
-      factory-board.tsx     the task-board diagram (SVG)
+      layouts.tsx           <head> and body (Layout, ErrorLayout)
       svg-attributes.test.ts
     services/
       seo.ts                identity, canonical origin, robots/sitemap/manifest/JSON-LD
@@ -70,12 +67,11 @@ src/
       maintenance.ts  shutdown.ts
     test-utils/             preload env + small request helpers
   client/
-    main.ts                 one bundle; dispatches on <body data-page>
     style.css               the stylesheet manifest
-    base.css                tokens, element defaults, shared chrome
+    base.css                colours and element defaults
     pages/
-      home.css                              the home page (no script)
-      software-factory.ts / .css            the task-board diagram
+      home.css              the home page
+      error.css             404 / 500 / 503
 public/                     favicons, og-image, logo (served from disk)
 ```
 
@@ -88,14 +84,6 @@ handler so its response runs through `handleGuarded`: maintenance mode, a styled
 headers). Anything with no matching route falls to `handleFallback`, which
 canonicalises trailing slashes, serves `/health`, serves `public/` and the dev
 bundle, and otherwise returns the styled 404.
-
-## The diagram
-
-The factory diagram is server-rendered as an SVG with a still frame, so the page is
-legible with JavaScript off and under `prefers-reduced-motion`. The one client
-bundle clears that still frame and drives the animation with GSAP (bundled, not a
-CDN, so the CSP stays `script-src 'self'`). `IntersectionObserver` pauses the
-global timeline while the diagram is off screen.
 
 ## SEO and indexing
 
@@ -141,8 +129,8 @@ merge the files that exist here.
 
 Every response gets its headers from `utils/security-headers.ts` — an enforcing
 CSP, `X-Frame-Options`, `Referrer-Policy`, a `Permissions-Policy` that denies
-everything the site doesn't use, and the discovery `Link` header. The webfonts
-load from Google Fonts, which is why the CSP allows `fonts.googleapis.com`
-(style) and `fonts.gstatic.com` (font); GSAP is bundled, so no CDN is allowed for
-scripts. Report security issues using the contact in `/.well-known/security.txt`
+everything the site doesn't use, and the discovery `Link` header. The webfont
+loads from Google Fonts, which is why the CSP allows `fonts.googleapis.com`
+(style) and `fonts.gstatic.com` (font); no other host is allowed
+for scripts. Report security issues using the contact in `/.well-known/security.txt`
 (`SECURITY_CONTACT`).

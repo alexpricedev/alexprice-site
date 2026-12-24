@@ -32,7 +32,6 @@ export const ASSETS_DIR = "dist/assets";
 const always = (): boolean => true;
 
 export const BUNDLES: readonly Bundle[] = [
-  { source: "src/client/main.ts", name: "main.js", inLayout: always },
   { source: "src/client/style.css", name: "main.css", inLayout: always },
 ];
 

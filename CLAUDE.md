@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-A server-rendered personal site on Bun + Preact JSX. Two pages, no database, no
-auth, no forms. Requests flow route → controller → template. `README.md` has the
+A server-rendered personal site on Bun + Preact JSX. One page, no database, no
+auth, no forms, no client JavaScript. Requests flow route → controller → template. `README.md` has the
 directory tree; the code is the spec for everything else. This file is for the
 things you can't learn by reading the repo.
 
@@ -16,8 +16,7 @@ things you can't learn by reading the repo.
 - When you try several approaches to a problem, delete the ones you abandoned
   before you finish.
 - Check work in the browser with the `/browse` skill when the change is
-  user-visible. The factory diagram animates and the home page's words resize on
-  hover, so a static screenshot only proves the layout.
+  user-visible. The home page's words resize on hover, so a static screenshot only proves the layout.
 - Never `git stash`. Use `bun run wip` — see "The stash is shared".
 
 ## Gotchas
@@ -55,49 +54,28 @@ camelCase one, naming the file and the replacement. Genuinely camelCase SVG
 attributes (`viewBox`, `preserveAspectRatio`, `patternUnits`, …) are correct as
 written and are not flagged.
 
-### The client is one bundle, and pages opt in by name
+### There is no client JavaScript
 
-`src/client/main.ts` is the whole bundle. It reads `<body data-page>` and calls
-the matching page module (`pages/software-factory.ts`). A page that needs no
-behaviour — the home page, an error page — renders no bundle at all:
-`LandingLayout` and `ErrorLayout` omit the `<script>`.
+The site ships one stylesheet and no script. Every bundle is named once, in `BUNDLES`
+(`src/server/services/bundles.ts`): the build, the dev watcher, fingerprinting and the
+layouts' tags all read it. If a page ever needs behaviour, a script is one entry there
+and nothing in `package.json`; `Layout` renders its tag and `ErrorLayout` never does.
 
-The factory diagram is **server-rendered with a still frame**. With JavaScript off, or
-under `prefers-reduced-motion`, that still frame is the whole answer — the client
-returns before touching anything. Otherwise it clears the frame (`#todo`,
-`#prs`) and drives GSAP. Keep that order: clear first, animate second.
+A new page's CSS is an `@import` in `style.css`.
 
-Every bundle is named once, in `BUNDLES` (`src/server/services/bundles.ts`): the
-build, the dev watchers, fingerprinting and the layouts' tags all read it, so a new
-bundle is one entry there and nothing in `package.json`.
+### The home page's words are measured
 
-GSAP is a **dependency bundled into `main.js`**, not a CDN script — that is why
-the CSP can stay `script-src 'self'`. `IntersectionObserver` pauses
-`gsap.globalTimeline` while a diagram is off screen, so an animation that looks
-frozen in a screenshot is usually just below the fold; scroll it into view before
-concluding it is broken.
-
-New client behaviour: put it in the page module, register nothing else. Add a new
-page's entry in `main.ts`, its CSS `@import` in `style.css`.
-
-### The home page is its own design, and its words are measured
-
-`/` uses `LandingLayout` and a light theme; everything else uses `Layout` or
-`ErrorLayout` and the dark tokens in `base.css`. `pages/home.css` scopes its
-colours and font to `body[data-page="home"]` and undoes the base rules for
-`section` and `h2`.
-
-Its big words fill their columns through Anybody's width axis, not letter-spacing.
+The home page's big words fill their columns through Anybody's width axis, not letter-spacing.
 Each word has two constants in its `font-variation-settings`, fitted to that word
 in that font. **Changing a word means measuring them again**: set the word at two
 `wdth` values, read its advance in em at each, and fit the line. No test sees this
 going wrong, so check both hover states and a phone width in a browser.
 
-### The fonts are third-party; the CSP reflects that
+### The font is third-party; the CSP reflects that
 
-The webfonts (Anybody on the home page; VT323 and Nunito Sans elsewhere) load from
-Google Fonts. The CSP therefore allows `fonts.googleapis.com` (style) and
-`fonts.gstatic.com` (font), and `layouts.tsx` emits the matching `preconnect`s. Any *script* you add must be
+Anybody loads from Google Fonts. The CSP therefore allows `fonts.googleapis.com`
+(style) and `fonts.gstatic.com` (font), and `layouts.tsx` emits the matching
+`preconnect`s. Any *script* you add must be
 self-hosted or bundled, or it needs a CSP entry and an SRI `integrity` hash —
 otherwise it is silently blocked in the browser but passes every test. That covers
 inline scripts and `onclick=` too: `script-src` is `'self'` and nothing else.
@@ -118,7 +96,7 @@ header and in the meta tag `layouts.tsx` renders. `robots.txt` keeps crawling
 `test-utils/helpers.ts`.
 
 Deliberately noindexed routes and assets simply don't exist here: the only public
-pages are `/` and `/software-factory`.
+page is `/`.
 
 ### Adding a page touches four files
 

@@ -57,7 +57,7 @@ describe("assets (non-production)", () => {
   });
 
   test("getAssetUrl returns path unchanged", () => {
-    expect(getAssetUrl("/assets/main.js")).toBe("/assets/main.js");
+    expect(getAssetUrl("/assets/main.css")).toBe("/assets/main.css");
   });
 
   test("handleAssetRequest returns null", () => {
@@ -84,11 +84,6 @@ describe("assets (production)", () => {
 
   afterEach(() => {
     Bun.env.NODE_ENV = originalNodeEnv;
-  });
-
-  test("getAssetUrl returns hashed path after init", () => {
-    const result = getAssetUrl("/assets/main.js");
-    expect(result).toMatch(/^\/assets\/main\.[a-f0-9]{8}\.js$/);
   });
 
   test("getAssetUrl returns hashed css path", () => {
@@ -125,27 +120,16 @@ describe("assets (production)", () => {
     expect(getAssetUrl("/")).toBe("/");
   });
 
-  test("handleAssetRequest serves js with cache headers", () => {
-    const hashedUrl = getAssetUrl("/assets/main.js");
-    const url = new URL(`http://localhost${hashedUrl}`);
-    const response = handleAssetRequest(new Request(url), url);
-
-    expect(response).not.toBeNull();
-    expect(response?.headers.get("Cache-Control")).toBe(
-      "public, max-age=31536000, immutable",
-    );
-    expect(response?.headers.get("Content-Type")).toBe(
-      "application/javascript",
-    );
-  });
-
-  test("handleAssetRequest serves css with correct content type", () => {
+  test("handleAssetRequest serves css with its type and cache headers", () => {
     const hashedUrl = getAssetUrl("/assets/main.css");
     const url = new URL(`http://localhost${hashedUrl}`);
     const response = handleAssetRequest(new Request(url), url);
 
     expect(response).not.toBeNull();
     expect(response?.headers.get("Content-Type")).toBe("text/css");
+    expect(response?.headers.get("Cache-Control")).toBe(
+      "public, max-age=31536000, immutable",
+    );
   });
 
   describe("with a bundle worth compressing", () => {
@@ -191,10 +175,10 @@ describe("assets (production)", () => {
   });
 
   test("leaves a bundle too small to shrink uncompressed", async () => {
-    const response = requestAsset(getAssetUrl("/assets/main.js"), "gzip");
+    const response = requestAsset(getAssetUrl("/assets/main.css"), "gzip");
 
     expect(response?.headers.has("Content-Encoding")).toBe(false);
-    expect(await response?.text()).toBe(fixtureContent("main.js"));
+    expect(await response?.text()).toBe(fixtureContent("main.css"));
   });
 
   test("handleAssetRequest returns 404 for wrong hash", () => {
@@ -235,7 +219,6 @@ describe("assets (production)", () => {
 describe("isBundleFilename", () => {
   test("recognises the bundles the build produces", () => {
     expect(isBundleFilename("main.css")).toBe(true);
-    expect(isBundleFilename("main.js")).toBe(true);
   });
 
   test("rejects anything else under /assets/", () => {
@@ -287,11 +270,11 @@ describe("warnOnMissingDevBundles", () => {
 
   test("treats a bundle left empty by a broken build as missing", async () => {
     writeBundles();
-    writeFileSync(`${FIXTURE_DIR}/main.js`, "");
+    writeFileSync(`${FIXTURE_DIR}/main.css`, "");
 
     await warnOnMissingDevBundles();
 
-    expect(warnings[0]).toContain("main.js");
+    expect(warnings[0]).toContain("main.css");
   });
 
   test("stays quiet in production, where initAssets throws instead", async () => {

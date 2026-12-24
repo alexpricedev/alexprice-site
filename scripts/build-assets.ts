@@ -4,10 +4,10 @@
 /**
  * Build every client bundle in `src/server/services/bundles.ts` into `dist/assets`.
  *
- *   bun run scripts/build-assets.ts                     every bundle, minified (`bun run build`)
- *   bun run scripts/build-assets.ts --kind=js           scripts only (`build:client`)
- *   bun run scripts/build-assets.ts --kind=css          stylesheets only (`build:css`)
- *   bun run scripts/build-assets.ts --watch --kind=js   rebuild on change, unminified (`dev:client`)
+ *   bun run scripts/build-assets.ts           every bundle, minified (`bun run build`)
+ *   bun run scripts/build-assets.ts --watch   rebuild on change, unminified (`dev:assets`)
+ *
+ * `--kind=js` or `--kind=css` narrows either to one sort of bundle.
  *
  * The list used to be spelled out in package.json, once for the build and again for the
  * watchers, and a third and fourth time in the server. A script can read the list; a

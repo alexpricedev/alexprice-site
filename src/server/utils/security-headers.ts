@@ -26,7 +26,7 @@ const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "img-src 'self' data:",
-  // The webfonts load from Google Fonts (see Theme in layouts.tsx):
+  // The webfont loads from Google Fonts (see FONTS_HREF in layouts.tsx):
   // gstatic.com serves the font files, googleapis.com the stylesheet.
   "font-src 'self' https://fonts.gstatic.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",

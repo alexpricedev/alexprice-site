@@ -44,12 +44,7 @@ describe("package.json", () => {
     const { scripts } = (await Bun.file("package.json").json()) as {
       scripts: Record<string, string>;
     };
-    for (const script of [
-      "build:client",
-      "build:css",
-      "dev:client",
-      "dev:css",
-    ]) {
+    for (const script of ["build", "dev:assets"]) {
       expect(scripts[script], script).toContain("scripts/build-assets.ts");
     }
     expect(
@@ -95,8 +90,8 @@ describe("layoutBundles", () => {
     expect(names(layoutBundles("js", bundles))).toEqual(["c.js"]);
   });
 
-  test("the layouts load main.css and main.js", () => {
+  test("the layouts load main.css and no script", () => {
     expect(names(layoutBundles("css"))).toEqual(["main.css"]);
-    expect(names(layoutBundles("js"))).toEqual(["main.js"]);
+    expect(names(layoutBundles("js"))).toEqual([]);
   });
 });

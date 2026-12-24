@@ -6,14 +6,11 @@
     "bun": ">=1.5.0"
   },
   "scripts": {
-    "build": "bun run build:client && bun run build:css",
-    "build:client": "bun run scripts/build-assets.ts --kind=js",
-    "build:css": "bun run scripts/build-assets.ts --kind=css",
+    "build": "bun run scripts/build-assets.ts",
     "start": "bun --no-env-file --disallow-code-generation-from-strings run src/server/main.ts",
-    "dev": "bun run build && bun run --parallel --no-orphans dev:client dev:server dev:css",
-    "dev:client": "bun run scripts/build-assets.ts --kind=js --watch",
+    "dev": "bun run build && bun run --parallel --no-orphans dev:server dev:assets",
     "dev:server": "bun --watch run src/server/main.ts",
-    "dev:css": "bun run scripts/build-assets.ts --kind=css --watch",
+    "dev:assets": "bun run scripts/build-assets.ts --watch",
     "test": "NODE_ENV=test bun test --isolate src",
     "commit": "git add --all && git commit",
     "wip": "bash scripts/wip",
@@ -30,7 +27,6 @@
     "@types/node": "26.6.12"
   },
   "dependencies": {
-    "gsap": "3.15.1",
     "preact": "11.3.0",
     "preact-render-to-string": "6.8.4"
   }

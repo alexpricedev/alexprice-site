@@ -21,12 +21,6 @@ const PAGES: LlmsPage[] = [
     description:
       "Who Alex Price is, with links to CHPTRS, his studio with Annette Lyn O'Neil, and his one-to-one coaching.",
   },
-  {
-    path: "/software-factory",
-    title: "Software factory",
-    description:
-      "What a software factory is: a repeatable loop of AI agents that plan, build and review work, with people approving the plan and signing off the change.",
-  },
 ];
 
 const RESOURCES: LlmsPage[] = [
