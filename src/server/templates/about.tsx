@@ -64,10 +64,13 @@ export const About = () => (
       <section className="story">
         <h2 className="fitted scaled">Zero to £20M</h2>
         <p className="lead">
-          I co-founded <a href="https://ecologi.com">Ecologi</a>, the climate
-          action platform, and was its CTO. Our best year brought in £20M. We
-          reached 18,000 business customers and LinkedIn’s list of the UK’s top
-          startups in 2022. Then I exited.
+          I co-founded{" "}
+          <a href="https://ecologi.com" target="_blank" rel="noopener">
+            Ecologi
+          </a>
+          , the climate action platform, and was its CTO. Our best year brought
+          in £20M, our community has funded 95 million trees, and in 2022 we
+          made LinkedIn’s top 10 UK startups, alongside Monzo and Revolut.
         </p>
       </section>
 
@@ -79,7 +82,9 @@ export const About = () => (
               <h3>{name}</h3>
               <div>
                 <p>{description}</p>
-                <a href={href}>{new URL(href).host}</a>
+                <a href={href} target="_blank" rel="noopener">
+                  {new URL(href).host}
+                </a>
               </div>
             </li>
           ))}

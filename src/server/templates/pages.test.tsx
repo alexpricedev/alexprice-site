@@ -78,3 +78,16 @@ describe("About", () => {
     expect(html).not.toContain("<script");
   });
 });
+
+describe("Links", () => {
+  test("open other sites in a new tab, and only other sites", () => {
+    const html = renderToString(<Home />) + renderToString(<About />);
+    const links = html.match(/<a [^>]*>/g) ?? [];
+    const outside = links.filter((link) => link.includes('href="https://'));
+
+    expect(outside).toHaveLength(5);
+    expect(links.filter((link) => link.includes('target="_blank"'))).toEqual(
+      outside,
+    );
+  });
+});
