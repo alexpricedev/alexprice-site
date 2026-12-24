@@ -19,6 +19,12 @@ const PROJECTS = [
       "The open-source TypeScript starter that keeps coding agents on the rails. This site is built on it.",
     href: "https://billet.alexprice.dev",
   },
+  {
+    name: "Oversight",
+    description:
+      "A Mac app that shows every GitHub repo you own in one window: the latest workflow runs, open pull requests and issues.",
+    href: "https://github.com/alexpricedev/oversight",
+  },
 ];
 
 export const About = () => (
@@ -74,7 +80,7 @@ export const About = () => (
         <h2 className="projects-title">Side projects</h2>
         <ul className="projects">
           {PROJECTS.map(({ name, description, href }) => (
-            <li key={name} className="project">
+            <li key={name} className={`project ${name.toLowerCase()}`}>
               <h3>{name}</h3>
               <div>
                 <p>{description}</p>

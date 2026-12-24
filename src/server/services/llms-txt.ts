@@ -25,7 +25,7 @@ const PAGES: LlmsPage[] = [
     path: "/about",
     title: "About",
     description:
-      "What a coaching customer says, scaling Ecologi, his side projects (Airlock, BilletDB and Billet) and travelling full time.",
+      "What a coaching customer says, scaling Ecologi, his side projects (Airlock, BilletDB, Billet and Oversight) and travelling full time.",
   },
 ];
 

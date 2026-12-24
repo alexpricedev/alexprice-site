@@ -67,6 +67,7 @@ describe("About", () => {
       "https://airlock.build",
       "https://billetdb.com",
       "https://billet.alexprice.dev",
+      "https://github.com/alexpricedev/oversight",
       "mailto:alex@chptrs.tech?subject=Coaching",
       "/",
     ]) {
@@ -86,7 +87,7 @@ describe("Links", () => {
     const links = html.match(/<a [^>]*>/g) ?? [];
     const outside = links.filter((link) => link.includes('href="https://'));
 
-    expect(outside).toHaveLength(5);
+    expect(outside).toHaveLength(6);
     expect(links.filter((link) => link.includes('target="_blank"'))).toEqual(
       outside,
     );
