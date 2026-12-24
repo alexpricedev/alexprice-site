@@ -176,19 +176,17 @@
   outline-color: #ffffff;
 }
 
-/* The last scene: one photo taken apart into sky, plane and skydiver, with the
-   Land's End to John O'Groats ride drawn between the layers. Everything in `.jump` is
-   placed in `--u`, a hundredth of the photo's width, so the layers stay registered at
-   any size: a phone gets a bigger picture, cropped at the sides. */
+/* The jump: one photo taken apart into sky, plane and skydiver, so each screen shape gets
+   its own arrangement of it. Everything is placed in `--u`, a hundredth of the sky's
+   width: a phone gets a bigger picture, cropped at the sides. */
 .travels {
   --u: 1cqw;
   position: relative;
   overflow: clip;
-  height: calc(var(--u) * 156);
-  padding: 7cqw 1.7cqw 0;
+  height: calc(var(--u) * 61);
+  padding: 3cqw 1.7cqw 0;
   background: var(--ink);
   color: #ffffff;
-  view-timeline: --jump;
 }
 
 .travels > h2,
@@ -197,70 +195,37 @@
   z-index: 1;
 }
 
+.travels .lead {
+  max-width: 13.5em;
+}
+
 .jump {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: calc(50cqw - var(--u) * 50);
   width: calc(var(--u) * 100);
-  height: calc(var(--u) * 156);
-  font-size: max(16px, 1.6cqw);
-  font-weight: 800;
 }
 
 .jump > * {
   position: absolute;
+  height: auto;
 }
 
 .sky {
-  bottom: 0;
+  top: calc(var(--u) * -43);
   width: 100%;
-  height: auto;
-  mask-image: linear-gradient(transparent, #000 30%);
-  transform-origin: 50% 70%;
-}
-
-.ride {
-  top: calc(var(--u) * 44);
-  left: calc(var(--u) * 40);
-  height: calc(var(--u) * 104);
-  overflow: visible;
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 15;
-  stroke-dasharray: 1 1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The dark edge a map gives a road, which is what keeps it visible on the horizon. */
-.casing {
-  stroke: var(--ink);
-  stroke-width: 25;
-}
-
-.north {
-  top: calc(var(--u) * 43.6);
-  left: calc(var(--u) * 59);
-}
-
-.south {
-  top: calc(var(--u) * 149.5);
-  left: calc(var(--u) * 39);
 }
 
 .plane {
-  top: calc(var(--u) * 36);
-  left: calc(var(--u) * 29);
-  width: calc(var(--u) * 24);
-  height: auto;
+  top: calc(var(--u) * 21);
+  left: calc(var(--u) * 73);
+  width: calc(var(--u) * 17);
 }
 
 .diver {
-  top: 0;
-  left: 0;
-  width: calc(var(--u) * 26);
-  height: auto;
-  translate: calc(var(--u) * 44.45) calc(var(--u) * 74.1);
+  top: calc(var(--u) * 17);
+  left: calc(var(--u) * 42);
+  width: calc(var(--u) * 25);
 }
 
 @media (max-width: 900px) {
@@ -274,12 +239,23 @@
 
   .travels {
     --u: 2.2cqw;
-    padding-top: 56px;
+    height: calc(var(--u) * 92);
+    padding-top: 34px;
   }
 
-  .north {
-    top: calc(var(--u) * 39.5);
+  .sky {
+    top: calc(var(--u) * -24);
+  }
+
+  .plane {
+    top: calc(var(--u) * 28);
     left: calc(var(--u) * 53);
+  }
+
+  .diver {
+    top: calc(var(--u) * 42);
+    left: calc(var(--u) * 40);
+    width: calc(var(--u) * 28);
   }
 
   .lead,
@@ -353,41 +329,11 @@
       animation-range: entry 0% entry 100%;
     }
 
-    .travel {
-      animation: slide-in linear both;
-      animation-timeline: --jump;
-      animation-range: entry 0% entry 70%;
-    }
-
-    .sky,
-    .plane,
-    .diver,
-    .ride path {
-      animation: linear both;
-      animation-timeline: --jump;
-      animation-range: contain 0% contain 100%;
-    }
-
-    .sky {
-      animation-name: approach;
-    }
-
-    .plane {
-      animation-name: fly-off;
-    }
-
+    /* A last little drop into place as the picture arrives. */
     .diver {
-      animation-name: fall, tumble;
-    }
-
-    .ride path {
-      animation-name: trail;
-    }
-
-    .south {
-      animation: rise linear both;
-      animation-timeline: --jump;
-      animation-range: contain 85% contain 100%;
+      animation: drop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
     }
   }
 }
@@ -433,132 +379,9 @@
   }
 }
 
-@keyframes slide-in {
+@keyframes drop {
   from {
-    translate: 70cqw 0;
-  }
-}
-
-@keyframes approach {
-  to {
-    scale: 1.16;
-  }
-}
-
-@keyframes fly-off {
-  to {
-    translate: calc(var(--u) * -18) calc(var(--u) * -10);
-    rotate: -9deg;
-    scale: 0.7;
-  }
-}
-
-@keyframes tumble {
-  from {
-    rotate: -9deg;
-    scale: 0.72;
-  }
-
-  to {
-    rotate: 5deg;
-    scale: 1.02;
-  }
-}
-
-/* Generated: the skydiver's centre follows the route's own bends on the way down, and
-   the line is drawn to just behind it, then runs on ahead to Land's End. */
-@keyframes fall {
-  0% {
-    translate: calc(var(--u) * 36.64) calc(var(--u) * 41.1);
-  }
-  7.143% {
-    translate: calc(var(--u) * 37.32) calc(var(--u) * 45.1);
-  }
-  14.29% {
-    translate: calc(var(--u) * 37.78) calc(var(--u) * 49.1);
-  }
-  21.43% {
-    translate: calc(var(--u) * 37.93) calc(var(--u) * 53.1);
-  }
-  28.57% {
-    translate: calc(var(--u) * 38.42) calc(var(--u) * 57.1);
-  }
-  35.71% {
-    translate: calc(var(--u) * 38.87) calc(var(--u) * 61.1);
-  }
-  42.86% {
-    translate: calc(var(--u) * 40.23) calc(var(--u) * 65.1);
-  }
-  50% {
-    translate: calc(var(--u) * 42.24) calc(var(--u) * 69.1);
-  }
-  57.14% {
-    translate: calc(var(--u) * 44.11) calc(var(--u) * 73.1);
-  }
-  64.29% {
-    translate: calc(var(--u) * 45.34) calc(var(--u) * 77.1);
-  }
-  71.43% {
-    translate: calc(var(--u) * 46.07) calc(var(--u) * 81.1);
-  }
-  78.57% {
-    translate: calc(var(--u) * 46.12) calc(var(--u) * 85.1);
-  }
-  85.71% {
-    translate: calc(var(--u) * 45.92) calc(var(--u) * 89.1);
-  }
-  92.86% {
-    translate: calc(var(--u) * 45.73) calc(var(--u) * 93.1);
-  }
-  100% {
-    translate: calc(var(--u) * 45.18) calc(var(--u) * 97.1);
-  }
-}
-
-@keyframes trail {
-  0% {
-    stroke-dashoffset: -0.7944;
-  }
-  7.143% {
-    stroke-dashoffset: -0.7588;
-  }
-  14.29% {
-    stroke-dashoffset: -0.721;
-  }
-  21.43% {
-    stroke-dashoffset: -0.6833;
-  }
-  28.57% {
-    stroke-dashoffset: -0.6524;
-  }
-  35.71% {
-    stroke-dashoffset: -0.6211;
-  }
-  42.86% {
-    stroke-dashoffset: -0.5867;
-  }
-  50% {
-    stroke-dashoffset: -0.5526;
-  }
-  57.14% {
-    stroke-dashoffset: -0.5135;
-  }
-  64.29% {
-    stroke-dashoffset: -0.4799;
-  }
-  71.43% {
-    stroke-dashoffset: -0.433;
-  }
-  78.57% {
-    stroke-dashoffset: -0.3247;
-  }
-  85.71% {
-    stroke-dashoffset: -0.2165;
-  }
-  92.86% {
-    stroke-dashoffset: -0.1082;
-  }
-  100% {
-    stroke-dashoffset: 0;
+    translate: 0 calc(var(--u) * -12);
+    rotate: -7deg;
   }
 }
