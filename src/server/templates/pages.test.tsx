@@ -53,6 +53,13 @@ describe("About", () => {
     );
   });
 
+  test("tells the Ecologi and travelling story, with every photo described", () => {
+    expect(html).toContain('href="https://ecologi.com"');
+    expect(html).toContain("Now I travel full time");
+    expect(html.match(/<img/g)).toHaveLength(2);
+    expect(html.match(/ alt="[^"]+"/g)).toHaveLength(2);
+  });
+
   test("links to each side project, to coaching and home", () => {
     for (const href of [
       "https://airlock.build",

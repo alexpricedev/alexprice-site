@@ -21,12 +21,16 @@ const PROJECTS = [
   },
 ];
 
+// Land's End to John O'Groats as ridden, traced from the map. North is up.
+const RIDE_ROUTE =
+  "M12 1556 30 1551 54 1552 90 1515 132 1491 150 1473 180 1467 204 1468 222 1451 232 1447 239 1438 272 1417 285 1396 276 1375 278 1354 299 1326 279 1270 285 1242 272 1221 258 1179 259 1172 279 1137 271 1102 279 1081 273 1067 273 1039 294 1018 300 1004 298 962 286 927 280 892 284 864 282 850 293 822 294 801 263 745 260 731 223 696 212 675 208 654 201 640 178 619 175 612 176 591 162 549 168 521 163 500 170 458 178 437 191 416 188 409 146 374 136 360 137 346 156 311 164 304 167 290 160 283 151 262 133 241 129 227 157 192 155 185 118 164 112 157 100 101 114 60 129 40 150 31 192 28 206 18 224 14 252 12";
+
 // Opens with a customer's words, verbatim from a call: the ellipsis marks the cut.
 // Don't tidy the wording.
 export const About = () => (
   <Layout
     title="About Alex Price"
-    description="What Alex Price's coaching does for people, and the side projects he builds: Airlock, BilletDB and Billet."
+    description="Alex Price co-founded Ecologi and took it from three people to more than eighty. Now he coaches, builds side projects and travels full time."
     page="about"
     canonicalPath="/about"
   >
@@ -39,10 +43,10 @@ export const About = () => (
       <figure className="praise">
         <blockquote>
           <p className="boast">
-            <span className="productivity">“My productivity</span>{" "}
-            <span className="tripled">has tripled.</span>
+            <span className="fitted productivity">“My productivity</span>{" "}
+            <span className="fitted tripled">has tripled.</span>
           </p>
-          <p className="rest">
+          <p className="lead">
             … I’ve been able to invoice twice the amount as I did last month,
             and the customer’s happy.”
           </p>
@@ -57,8 +61,17 @@ export const About = () => (
         </figcaption>
       </figure>
 
+      <section className="story">
+        <h2 className="fitted scaled">3 people to 80+</h2>
+        <p className="lead">
+          I co-founded <a href="https://ecologi.com">Ecologi</a>, the climate
+          action platform, and was its CTO. We reached 18,000 business customers
+          and LinkedIn’s list of the UK’s top startups in 2022. Then I exited.
+        </p>
+      </section>
+
       <section>
-        <h2>Side projects</h2>
+        <h2 className="projects-title">Side projects</h2>
         <ul className="projects">
           {PROJECTS.map(({ name, description, href }) => (
             <li key={name} className="project">
@@ -70,6 +83,37 @@ export const About = () => (
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="story travels">
+        <h2 className="fitted travel">Now I travel full time</h2>
+        <p className="lead">
+          For the skydiving, the adventure sports and the long distances, like
+          cycling from Land’s End to John O’Groats.
+        </p>
+        <div className="trips">
+          <img
+            src="/skydive-exit.webp"
+            width="900"
+            height="1600"
+            loading="lazy"
+            alt="A skydiver with arms spread wide just after leaving the plane, which is still overhead"
+          />
+          <div className="ride">
+            <span>John O’Groats</span>
+            <svg viewBox="0 0 312 1568" aria-hidden="true">
+              <path d={RIDE_ROUTE} />
+            </svg>
+            <span>Land’s End</span>
+          </div>
+          <img
+            src="/skydive-planet.webp"
+            width="900"
+            height="1600"
+            loading="lazy"
+            alt="Two skydivers in freefall, with the fields and clouds below curved into a small planet"
+          />
+        </div>
       </section>
     </main>
   </Layout>

@@ -71,7 +71,7 @@ in that font. **Changing a word means measuring them again**: set the word at tw
 `wdth` values, read its advance in em at each, and fit the line. No test sees this
 going wrong, so check both hover states and a phone width in a browser.
 
-The About page's two quote lines are fitted the same way, by `font-size`. The quote is what a
+The About page's full-width lines (`.fitted`) are fitted the same way, by `font-size`. The quote is what a
 customer said, word for word, with an ellipsis where it was cut: don't tidy it.
 
 ### The font is third-party; the CSP reflects that

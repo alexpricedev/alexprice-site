@@ -46,7 +46,7 @@ src/
       robots-txt.ts  sitemap.ts  llms-txt.ts  security-txt.ts  webmanifest.ts
     templates/
       home.tsx              the home page
-      about.tsx             a customer's words, then the side projects
+      about.tsx             a customer's words, Ecologi, side projects, travelling
       error.tsx             404 / 500 / 503
     components/
       layouts.tsx           <head> and body (Layout, ErrorLayout)

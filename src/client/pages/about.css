@@ -1,12 +1,11 @@
-/* About page: a customer's words across the whole width, then the side projects.
+/* About page: a customer's words, Ecologi, the side projects, then the travelling.
 
-   The two lines of the quote are fitted like the home page's words (see home.css):
+   The `.fitted` lines run the whole width, like the home page's words (see home.css):
    each font-size is the page's inner width divided by that line's advance, in em, at
    that `wdth`. Change the wording and they have to be measured again. */
 
 .about {
   container-type: inline-size;
-  padding-bottom: 28px;
 }
 
 .about-top {
@@ -37,14 +36,15 @@
 
 .boast {
   margin: 0;
+}
+
+.fitted {
+  display: block;
+  margin: 0;
   font-weight: 900;
   line-height: 0.8;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.boast span {
-  display: block;
 }
 
 .productivity {
@@ -57,7 +57,21 @@
   font-variation-settings: "wdth" 50;
 }
 
-.rest {
+.scaled {
+  font-size: 22.8cqw;
+  font-variation-settings: "wdth" 50;
+}
+
+.travel {
+  font-size: 14.9cqw;
+  font-variation-settings: "wdth" 50;
+}
+
+.story {
+  padding: 3cqw 1.7cqw 7cqw;
+}
+
+.lead {
   max-width: 24em;
   margin: 1em 0.1em 0;
   font-size: max(22px, 2.8cqw);
@@ -75,7 +89,7 @@
   margin: 0 0 0.6em;
 }
 
-.about h2 {
+.projects-title {
   margin: 0;
   padding: 0 max(14px, 1.9cqw) 0.6em;
   font-size: max(22px, 1.9cqw);
@@ -141,12 +155,68 @@
   outline-color: #ffffff;
 }
 
+.travels {
+  padding-top: 7cqw;
+  padding-bottom: 0;
+}
+
+.trips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 5cqw -1.7cqw 0;
+}
+
+.trips img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Out of flow on the inside, so the photos alone set the row's height. */
+.ride {
+  position: relative;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: max(16px, 1.5cqw);
+  font-weight: 800;
+}
+
+.ride svg {
+  position: absolute;
+  inset: 12% 0;
+  width: 100%;
+  height: 76%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ride span {
+  position: absolute;
+  inset: 5% 0 auto;
+  text-align: center;
+}
+
+.ride svg + span {
+  inset: auto 0 5%;
+}
+
 @media (max-width: 900px) {
   .praise {
     padding: 34px 1.7cqw 56px;
   }
 
-  .rest,
+  .story {
+    padding-block: 34px 56px;
+  }
+
+  .travels {
+    padding-bottom: 0;
+  }
+
+  .lead,
   .praise figcaption {
     margin-inline: calc(max(14px, 1.9cqw) - 1.7cqw);
   }
@@ -160,6 +230,17 @@
   .project h3 {
     margin-bottom: 18px;
     font-size: 19cqw;
+  }
+
+  .trips {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 34px;
+  }
+
+  .ride {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 4;
   }
 }
 
