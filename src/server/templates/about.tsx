@@ -77,7 +77,7 @@ export const About = () => (
       </section>
 
       <section>
-        <h2 className="projects-title">Side projects</h2>
+        <h2 className="projects-title">Dev tools</h2>
         <ul className="projects">
           {PROJECTS.map(({ name, description, href }) => (
             <li key={name} className={`project ${name.toLowerCase()}`}>
