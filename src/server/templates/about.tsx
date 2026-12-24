@@ -21,12 +21,6 @@ const PROJECTS = [
   },
 ];
 
-// Land's End to John O'Groats as ridden, traced from the map. North is up.
-const RIDE_ROUTE =
-  "M12 1556 30 1551 54 1552 90 1515 132 1491 150 1473 180 1467 204 1468 222 1451 232 1447 239 1438 272 1417 285 1396 276 1375 278 1354 299 1326 279 1270 285 1242 272 1221 258 1179 259 1172 279 1137 271 1102 279 1081 273 1067 273 1039 294 1018 300 1004 298 962 286 927 280 892 284 864 282 850 293 822 294 801 263 745 260 731 223 696 212 675 208 654 201 640 178 619 175 612 176 591 162 549 168 521 163 500 170 458 178 437 191 416 188 409 146 374 136 360 137 346 156 311 164 304 167 290 160 283 151 262 133 241 129 227 157 192 155 185 118 164 112 157 100 101 114 60 129 40 150 31 192 28 206 18 224 14 252 12";
-
-// Opens with a customer's words, verbatim from a call: the ellipsis marks the cut.
-// Don't tidy the wording.
 export const About = () => (
   <Layout
     title="About Alex Price"
@@ -96,7 +90,8 @@ export const About = () => (
       <section className="travels">
         <h2 className="fitted travel">Now I travel full time</h2>
         <p className="lead">
-          For the skydiving, the adventure sports and the long distances.
+          For the skydiving, the adventure sports and the long distances, like
+          cycling from Land’s End to John O’Groats.
         </p>
         <div className="jump">
           <img
@@ -124,21 +119,6 @@ export const About = () => (
             alt="A skydiver, arms spread wide, falling away from the plane"
           />
         </div>
-      </section>
-
-      <section className="ride">
-        <p className="fitted north" aria-hidden="true">
-          John O’Groats
-        </p>
-        <p className="lead">
-          And cycling the length of Britain, from Land’s End to John O’Groats.
-        </p>
-        <svg viewBox="0 0 312 1568" aria-hidden="true">
-          <path d={RIDE_ROUTE} pathLength="1" />
-        </svg>
-        <p className="fitted south" aria-hidden="true">
-          Land’s End
-        </p>
       </section>
     </main>
   </Layout>

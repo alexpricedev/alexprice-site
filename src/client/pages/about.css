@@ -1,4 +1,4 @@
-/* About page: a customer's words, Ecologi, the side projects, the jump, then the ride.
+/* About page: a customer's words, Ecologi, the side projects, then the jump.
 
    The `.fitted` lines run the whole width, like the home page's words (see home.css):
    each font-size is the page's inner width divided by that line's advance, in em, at
@@ -68,17 +68,6 @@
 .travel {
   font-size: 14.9cqw;
   font-variation-settings: "wdth" 50;
-}
-
-.north {
-  font-size: 22.2cqw;
-  font-variation-settings: "wdth" 50;
-}
-
-/* Widened until it runs as long as John O'Groats does at the same height. */
-.south {
-  font-size: 22.2cqw;
-  font-variation-settings: "wdth" 68;
 }
 
 .story {
@@ -187,18 +176,17 @@
   outline-color: #ffffff;
 }
 
-/* The jump: one photo taken apart into sky, plane and skydiver. Everything in `.jump` is
-   placed in `--u`, a hundredth of the photo's width, so the layers stay registered at
-   any size: a phone gets a bigger picture, cropped at the sides. */
+/* The jump: one photo taken apart into sky, plane and skydiver, so each screen shape gets
+   its own arrangement of it. Everything is placed in `--u`, a hundredth of the sky's
+   width: a phone gets a bigger picture, cropped at the sides. */
 .travels {
   --u: 1cqw;
   position: relative;
   overflow: clip;
-  height: calc(var(--u) * 142);
-  padding: 7cqw 1.7cqw 0;
+  height: calc(var(--u) * 61);
+  padding: 3cqw 1.7cqw 0;
   background: var(--ink);
   color: #ffffff;
-  view-timeline: --jump;
 }
 
 .travels > h2,
@@ -207,75 +195,37 @@
   z-index: 1;
 }
 
+.travels .lead {
+  max-width: 13.5em;
+}
+
 .jump {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: calc(50cqw - var(--u) * 50);
   width: calc(var(--u) * 100);
-  height: calc(var(--u) * 142);
 }
 
 .jump > * {
   position: absolute;
+  height: auto;
 }
 
 .sky {
-  bottom: 0;
+  top: calc(var(--u) * -43);
   width: 100%;
-  height: auto;
-  mask-image: linear-gradient(transparent, #000 30%);
-  transform-origin: 50% 70%;
 }
 
 .plane {
-  top: calc(var(--u) * 36);
-  left: calc(var(--u) * 29);
-  width: calc(var(--u) * 24);
-  height: auto;
+  top: calc(var(--u) * 21);
+  left: calc(var(--u) * 73);
+  width: calc(var(--u) * 17);
 }
 
 .diver {
-  top: 0;
-  left: 0;
-  width: calc(var(--u) * 26);
-  height: auto;
-  translate: calc(var(--u) * 42) calc(var(--u) * 62);
-}
-
-/* The ride: a map with everything taken off it but the two ends and the way between,
-   north at the top. */
-.ride {
-  display: grid;
-  grid-template-columns: 60cqw 1fr;
-  overflow: clip;
-  padding: 5cqw 1.7cqw 4cqw;
-  view-timeline: --ride;
-}
-
-.ride .fitted {
-  grid-column: 1 / -1;
-}
-
-/* Keeps you company while the line is drawn. */
-.ride .lead {
-  position: sticky;
-  top: 5cqw;
-  align-self: start;
-  max-width: 15em;
-  margin-block: 5cqw;
-}
-
-.ride svg {
-  display: block;
-  height: 84cqw;
-  margin: 4cqw 0;
-  overflow: visible;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 38;
-  stroke-dasharray: 1 1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  top: calc(var(--u) * 17);
+  left: calc(var(--u) * 42);
+  width: calc(var(--u) * 25);
 }
 
 @media (max-width: 900px) {
@@ -289,27 +239,28 @@
 
   .travels {
     --u: 2.2cqw;
-    padding-top: 56px;
+    height: calc(var(--u) * 92);
+    padding-top: 34px;
+  }
+
+  .sky {
+    top: calc(var(--u) * -24);
+  }
+
+  .plane {
+    top: calc(var(--u) * 28);
+    left: calc(var(--u) * 53);
+  }
+
+  .diver {
+    top: calc(var(--u) * 42);
+    left: calc(var(--u) * 40);
+    width: calc(var(--u) * 28);
   }
 
   .lead,
   .praise figcaption {
     margin-inline: calc(max(14px, 1.9cqw) - 1.7cqw);
-  }
-
-  .ride {
-    grid-template-columns: 56cqw 1fr;
-  }
-
-  .ride .lead {
-    top: 28px;
-    max-width: 52cqw;
-    margin-top: 6cqw;
-  }
-
-  .ride svg {
-    height: 190cqw;
-    margin: 7cqw 0;
   }
 
   .project {
@@ -378,50 +329,11 @@
       animation-range: entry 0% entry 100%;
     }
 
-    .travel {
-      animation: slide-in linear both;
-      animation-timeline: --jump;
-      animation-range: entry 0% entry 70%;
-    }
-
-    .sky,
-    .plane,
+    /* A last little drop into place as the picture arrives. */
     .diver {
-      animation: linear both;
-      animation-timeline: --jump;
-      animation-range: contain 0% contain 100%;
-    }
-
-    .sky {
-      animation-name: approach;
-    }
-
-    .plane {
-      animation-name: fly-off;
-    }
-
-    .diver {
-      animation-name: fall, tumble;
-    }
-
-    .north {
-      animation: slide-in linear both;
+      animation: drop linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
-    /* The page ends just under this one, so it has to land as it finishes entering. */
-    .south {
-      animation: slide-in-left linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-
-    /* Timed so the end of the line stays about two thirds of the way down the screen. */
-    .ride path {
-      animation: draw linear both;
-      animation-timeline: --ride;
-      animation-range: entry 75% contain 95%;
+      animation-range: entry 0% cover 60%;
     }
   }
 }
@@ -467,64 +379,9 @@
   }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
-    .ride path {
-      animation-range: entry 45% contain 90%;
-    }
-  }
-}
-
-@keyframes slide-in {
+@keyframes drop {
   from {
-    translate: 70cqw 0;
-  }
-}
-
-@keyframes slide-in-left {
-  from {
-    translate: -70cqw 0;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: -1;
-  }
-}
-
-@keyframes approach {
-  to {
-    scale: 1.16;
-  }
-}
-
-@keyframes fly-off {
-  to {
-    translate: calc(var(--u) * -18) calc(var(--u) * -10);
-    rotate: -9deg;
-    scale: 0.7;
-  }
-}
-
-@keyframes tumble {
-  from {
-    rotate: -9deg;
-    scale: 0.72;
-  }
-
-  to {
-    rotate: 5deg;
-    scale: 1.02;
-  }
-}
-
-@keyframes fall {
-  from {
-    translate: calc(var(--u) * 35) calc(var(--u) * 41);
-  }
-
-  to {
-    translate: calc(var(--u) * 44) calc(var(--u) * 84);
+    translate: 0 calc(var(--u) * -12);
+    rotate: -7deg;
   }
 }
