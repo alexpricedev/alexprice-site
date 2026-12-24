@@ -16,8 +16,8 @@ things you can't learn by reading the repo.
 - When you try several approaches to a problem, delete the ones you abandoned
   before you finish.
 - Check work in the browser with the `/browse` skill when the change is
-  user-visible. The diagrams animate, so a static screenshot only proves the
-  layout.
+  user-visible. The factory diagram animates and the home page's words resize on
+  hover, so a static screenshot only proves the layout.
 - Never `git stash`. Use `bun run wip` — see "The stash is shared".
 
 ## Gotchas
@@ -58,14 +58,14 @@ written and are not flagged.
 ### The client is one bundle, and pages opt in by name
 
 `src/client/main.ts` is the whole bundle. It reads `<body data-page>` and calls
-the matching page module (`pages/home.ts`, `pages/software-factory.ts`). A page
-that needs no behaviour — an error page — renders no bundle at all: `ErrorLayout`
-omits the `<script>`.
+the matching page module (`pages/software-factory.ts`). A page that needs no
+behaviour — the home page, an error page — renders no bundle at all:
+`LandingLayout` and `ErrorLayout` omit the `<script>`.
 
-The diagrams are **server-rendered with a still frame**. With JavaScript off, or
+The factory diagram is **server-rendered with a still frame**. With JavaScript off, or
 under `prefers-reduced-motion`, that still frame is the whole answer — the client
-returns before touching anything. Otherwise it clears the frame (`#items`,
-`#todo`, `#prs`) and drives GSAP. Keep that order: clear first, animate second.
+returns before touching anything. Otherwise it clears the frame (`#todo`,
+`#prs`) and drives GSAP. Keep that order: clear first, animate second.
 
 Every bundle is named once, in `BUNDLES` (`src/server/services/bundles.ts`): the
 build, the dev watchers, fingerprinting and the layouts' tags all read it, so a new
@@ -80,11 +80,24 @@ concluding it is broken.
 New client behaviour: put it in the page module, register nothing else. Add a new
 page's entry in `main.ts`, its CSS `@import` in `style.css`.
 
+### The home page is its own design, and its words are measured
+
+`/` uses `LandingLayout` and a light theme; everything else uses `Layout` or
+`ErrorLayout` and the dark tokens in `base.css`. `pages/home.css` scopes its
+colours and font to `body[data-page="home"]` and undoes the base rules for
+`section` and `h2`.
+
+Its big words fill their columns through Anybody's width axis, not letter-spacing.
+Each word has two constants in its `font-variation-settings`, fitted to that word
+in that font. **Changing a word means measuring them again**: set the word at two
+`wdth` values, read its advance in em at each, and fit the line. No test sees this
+going wrong, so check both hover states and a phone width in a browser.
+
 ### The fonts are third-party; the CSP reflects that
 
-The two webfonts (VT323, Nunito Sans) load from Google Fonts. The CSP therefore
-allows `fonts.googleapis.com` (style) and `fonts.gstatic.com` (font), and
-`layouts.tsx` emits the matching `preconnect`s. Any *script* you add must be
+The webfonts (Anybody on the home page; VT323 and Nunito Sans elsewhere) load from
+Google Fonts. The CSP therefore allows `fonts.googleapis.com` (style) and
+`fonts.gstatic.com` (font), and `layouts.tsx` emits the matching `preconnect`s. Any *script* you add must be
 self-hosted or bundled, or it needs a CSP entry and an SRI `integrity` hash —
 otherwise it is silently blocked in the browser but passes every test. That covers
 inline scripts and `onclick=` too: `script-src` is `'self'` and nothing else.

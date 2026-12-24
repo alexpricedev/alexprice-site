@@ -11,7 +11,7 @@ describe("Home Controller", () => {
       expect(response.status).toBe(200);
       expect(response.headers.get("content-type")).toContain("text/html");
       expect(html).toContain('data-page="home"');
-      expect(html).toContain("Helping teams build the");
+      expect(html).toContain("chptrs.tech");
     });
 
     // A public page carries no noindex of its own, so what it renders is the

@@ -1,11 +1,12 @@
 # alexprice-site
 
-Alex Price's personal site: a home page and a "what is a software factory"
-explainer, both server-rendered from Preact JSX on Bun.
+Alex Price's personal site: a one-screen home page that points to CHPTRS and to his
+coaching, and a "what is a software factory" explainer. Both are server-rendered
+from Preact JSX on Bun.
 
 There is no database, no auth and no forms. Requests flow route → controller →
 template, and the only state is the request itself. The interesting parts are the
-two animated SVG diagrams, the SEO artefacts (canonical, Open Graph, JSON-LD,
+animated SVG diagram, the SEO artefacts (canonical, Open Graph, JSON-LD,
 `sitemap.xml`, `robots.txt`, `llms.txt`, `security.txt`, `site.webmanifest`) and
 the hardening around them: a strict Content Security Policy, centralised
 security headers and response compression.
@@ -49,10 +50,8 @@ src/
       software-factory.tsx  the explainer
       error.tsx             404 / 500 / 503
     components/
-      layouts.tsx           <head>, the wrap, the footer (Layout + ErrorLayout)
-      factory-home.tsx      the hero diagram (SVG)
+      layouts.tsx           <head> and chrome (LandingLayout, Layout, ErrorLayout)
       factory-board.tsx     the task-board diagram (SVG)
-      factory-parts.tsx     small SVG helpers
       svg-attributes.test.ts
     services/
       seo.ts                identity, canonical origin, robots/sitemap/manifest/JSON-LD
@@ -75,7 +74,7 @@ src/
     style.css               the stylesheet manifest
     base.css                tokens, element defaults, shared chrome
     pages/
-      home.ts / home.css                    the hero diagram + copy-email button
+      home.css                              the home page (no script)
       software-factory.ts / .css            the task-board diagram
 public/                     favicons, og-image, logo (served from disk)
 ```
@@ -90,13 +89,13 @@ headers). Anything with no matching route falls to `handleFallback`, which
 canonicalises trailing slashes, serves `/health`, serves `public/` and the dev
 bundle, and otherwise returns the styled 404.
 
-## The diagrams
+## The diagram
 
-Each diagram is server-rendered as an SVG with a still frame, so the page is
+The factory diagram is server-rendered as an SVG with a still frame, so the page is
 legible with JavaScript off and under `prefers-reduced-motion`. The one client
 bundle clears that still frame and drives the animation with GSAP (bundled, not a
 CDN, so the CSP stays `script-src 'self'`). `IntersectionObserver` pauses the
-global timeline while a diagram is off screen.
+global timeline while the diagram is off screen.
 
 ## SEO and indexing
 
@@ -142,7 +141,7 @@ merge the files that exist here.
 
 Every response gets its headers from `utils/security-headers.ts` — an enforcing
 CSP, `X-Frame-Options`, `Referrer-Policy`, a `Permissions-Policy` that denies
-everything the site doesn't use, and the discovery `Link` header. The two webfonts
+everything the site doesn't use, and the discovery `Link` header. The webfonts
 load from Google Fonts, which is why the CSP allows `fonts.googleapis.com`
 (style) and `fonts.gstatic.com` (font); GSAP is bundled, so no CDN is allowed for
 scripts. Report security issues using the contact in `/.well-known/security.txt`

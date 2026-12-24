@@ -4,59 +4,42 @@ import { SITE_NAME } from "../services/seo";
 import { Home } from "./home";
 import { SoftwareFactory } from "./software-factory";
 
-// The two pages carry their diagrams as inline SVG, and the client animation
-// reaches into them by id. These lock the ids and the still frame the client
-// depends on, so a template edit can't silently strand the animation.
-
-describe("masthead", () => {
-  const pages = [renderToString(<Home />), renderToString(<SoftwareFactory />)];
-
-  test("names the person at the top of every page, with a way home", () => {
-    for (const html of pages) {
-      expect(html).toContain('class="masthead"');
-      expect(html).toContain('class="brand"');
-      expect(html).toContain('href="/"');
-      expect(html).toContain(SITE_NAME);
-    }
-  });
-});
-
 describe("Home", () => {
   const html = renderToString(<Home />);
 
-  test("renders the hero and its call to action", () => {
-    expect(html).toContain("Helping teams build the");
-    expect(html).toContain('href="#contact"');
+  test("names the person, once, as the page heading", () => {
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).toContain(`>${SITE_NAME}</h1>`);
   });
 
-  test("carries the hero diagram and its still frame", () => {
-    expect(html).toContain('id="scene"');
-    expect(html).toContain('id="items"');
-    // The client clears #items before animating, so it has to exist and start
-    // full for the no-JavaScript and reduced-motion paths.
-    expect(html).toContain('href="#ticket"');
-    expect(html).toContain('id="planner"');
-    expect(html).toContain('id="builder"');
-    expect(html).toContain('id="reviewer"');
+  test("points to CHPTRS and to the coaching email", () => {
+    expect(html).toContain('href="https://chptrs.tech"');
+    expect(html).toContain('href="mailto:alex@chptrs.tech?subject=Coaching"');
   });
 
-  test("links to the explainer page", () => {
-    expect(html).toContain('href="/software-factory"');
+  // Split across two spans, so without the label it is read out as two words.
+  test("reads SOFT and WARE as one word", () => {
+    expect(html).toContain('role="img" aria-label="Software"');
   });
 
-  test("sets data-page so the client can dispatch home behaviour", () => {
+  test("sets data-page, which home.css scopes its colours and font to", () => {
     expect(html).toContain('data-page="home"');
   });
 
-  // Dark-only: the head has to say so, or the browser paints a light form
-  // control or scrollbar before the stylesheet lands.
-  test("forces the dark theme in the head", () => {
-    expect(html).toContain('name="color-scheme" content="dark"');
-    expect(html).toContain('name="theme-color" content="#1E1B2E"');
+  test("ships no script", () => {
+    expect(html).not.toContain("<script");
+  });
+
+  test("is light, with browser chrome to match", () => {
+    expect(html).toContain('name="color-scheme" content="light"');
+    expect(html).toContain('name="theme-color" content="#D6D6D6"');
     expect(html).not.toContain("prefers-color-scheme");
   });
 });
 
+// The factory page carries its diagram as inline SVG, and the client animation
+// reaches into it by id. These lock the ids and the still frame the client depends
+// on, so a template edit can't silently strand the animation.
 describe("SoftwareFactory", () => {
   const html = renderToString(<SoftwareFactory />);
 
@@ -78,5 +61,18 @@ describe("SoftwareFactory", () => {
   test("links back to the home page", () => {
     expect(html).toContain('href="/"');
     expect(html).toContain('data-page="software-factory"');
+  });
+
+  test("names the person at the top, with a way home", () => {
+    expect(html).toContain('class="masthead"');
+    expect(html).toContain(SITE_NAME);
+  });
+
+  // Dark-only: the head has to say so, or the browser paints a light form
+  // control or scrollbar before the stylesheet lands.
+  test("forces the dark theme in the head", () => {
+    expect(html).toContain('name="color-scheme" content="dark"');
+    expect(html).toContain('name="theme-color" content="#1E1B2E"');
+    expect(html).not.toContain("prefers-color-scheme");
   });
 });

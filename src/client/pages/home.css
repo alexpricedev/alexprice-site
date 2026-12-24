@@ -1,41 +1,270 @@
-/* Home page: the hero heading and its intro paragraph. */
+/* Home page: one screen. SOFT|WARE runs across the top, BUILT and TAUGHT hang
+   under it, and Alex stands in front of the lot.
 
-.hero {
-  padding-block: 24px 8px;
+   The words are justified by the font, not by spacing. Anybody has a width axis,
+   and each word's advance is linear in it, so for a given size there is exactly
+   one `wdth` that makes the word fill its column. The two constants in each
+   `font-variation-settings` are that line for that word: change the word and
+   they have to be measured again. Everything is in container units, so the
+   composition scales as one picture. */
+
+/* Registered as numbers, which is what lets them transition. */
+@property --soft {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 24.4;
 }
 
-.hero h1 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(44px, 7.5vw, 84px);
-  line-height: 0.95;
-  margin: 0 0 14px;
-  max-width: 14ch;
-  text-wrap: balance;
-  letter-spacing: -0.5px;
+@property --ware {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 24.4;
 }
 
-/* The heading is a display face. Narrow is right on a phone, where it already
-   fills the column, but on a wide screen a 14ch cap stacks it into a tall,
-   squashed tower — let it run to a couple of long lines instead. */
-@media (min-width: 760px) {
-  .hero h1 {
-    max-width: 22ch;
+@property --built {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 12;
+}
+
+@property --taught {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 12;
+}
+
+body[data-page="home"] {
+  --ground: #d6d6d6;
+  --ink: #111111;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: Anybody, "Arial Black", sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.landing {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  height: 100vh;
+  min-height: 560px;
+}
+
+/* The 16:10 picture, as large as fits, standing on the bottom edge. */
+.poster {
+  --soft: 24.4;
+  --ware: 24.4;
+  --built: 12;
+  --taught: 12;
+  --ease: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(100cqw, 160cqh);
+  height: min(62.5cqw, 100cqh);
+  transform: translateX(-50%);
+  container-type: inline-size;
+  transition:
+    --soft var(--ease),
+    --ware var(--ease),
+    --built var(--ease),
+    --taught var(--ease);
+}
+
+/* Pointing at a side gives its word the room, and the word above it yields. */
+.poster:has(.built:hover, .chptrs:hover, .chptrs a:focus-visible) {
+  --soft: 16.4;
+  --built: 20;
+}
+
+.poster:has(.taught:hover, .coaching:hover, .coaching a:focus-visible) {
+  --ware: 22.2;
+  --taught: 14.2;
+  --soft: 27.9;
+  --built: 8.5;
+}
+
+.software {
+  display: contents;
+}
+
+.word {
+  position: absolute;
+  font-weight: 900;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.soft {
+  top: 6cqw;
+  left: 1.7cqw;
+  font-size: calc(var(--soft) * 1cqw);
+  font-variation-settings: "wdth" calc((38.8 / var(--soft) + 0.122) / 0.02852);
+}
+
+.ware {
+  top: 6cqw;
+  right: 1.7cqw;
+  font-size: calc(var(--ware) * 1cqw);
+  font-variation-settings: "wdth" calc((38.8 / var(--ware) - 0.042) / 0.0308);
+}
+
+.built {
+  top: calc((7.9 + 0.68 * var(--soft)) * 1cqw);
+  left: 1.7cqw;
+  font-size: calc(var(--built) * 1cqw);
+  font-variation-settings: "wdth" calc((29.6 / var(--built) + 0.0705) / 0.03013);
+}
+
+.taught {
+  top: calc((7.9 + 0.68 * var(--ware)) * 1cqw);
+  right: 1.7cqw;
+  font-size: calc(var(--taught) * 1cqw);
+  font-variation-settings: "wdth" calc((29.6 / var(--taught) + 0.163) / 0.04478);
+}
+
+.portrait {
+  position: absolute;
+  bottom: 0;
+  left: 22.5cqw;
+  width: 50cqw;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.signature {
+  position: absolute;
+  top: 1.6cqw;
+  left: 1.9cqw;
+  margin: 0;
+  font-size: max(17px, 1.5cqw);
+  font-weight: 800;
+}
+
+.offer {
+  position: absolute;
+  bottom: 2.2cqw;
+  padding: 0;
+  border: 0;
+  font-size: max(15px, 1.33cqw);
+}
+
+.chptrs {
+  left: 1.9cqw;
+  width: 19.6cqw;
+}
+
+.coaching {
+  right: 1.9cqw;
+  width: 22.4cqw;
+}
+
+.offer h2 {
+  margin: 0 0 0.25em;
+  font-family: inherit;
+  font-size: 1.42em;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.offer p {
+  margin: 0 0 0.6em;
+  text-wrap: pretty;
+}
+
+.offer a {
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.offer a:hover {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.offer a:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* A phone gets the same words stacked, at fixed widths: nothing hovers. */
+@media (max-width: 900px) {
+  .landing {
+    container-type: inline-size;
+    height: auto;
+  }
+
+  .poster {
+    position: relative;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    padding: 60px 0 28px;
+    transform: none;
+  }
+
+  .software {
+    display: flex;
+    justify-content: center;
+  }
+
+  .word {
+    position: static;
+    align-self: center;
+  }
+
+  .soft,
+  .ware {
+    font-size: 32.4cqw;
+    font-variation-settings: "wdth" 50;
+  }
+
+  .portrait {
+    position: static;
+    width: 92cqw;
+    margin: -4cqw auto 0;
+  }
+
+  /* Relative, so they stack over the portrait's shirt. */
+  .built,
+  .taught {
+    position: relative;
+    top: 0;
+    right: 0;
+    left: 0;
+    font-size: 44cqw;
+  }
+
+  .built {
+    margin: -18cqw 0 -4cqw;
+    font-variation-settings: "wdth" 72.9;
+  }
+
+  .taught {
+    margin: 14px 0 -4cqw;
+    font-variation-settings: "wdth" 51.1;
+  }
+
+  .signature {
+    top: 18px;
+    left: 3.6cqw;
+    font-size: 19px;
+  }
+
+  .offer {
+    position: static;
+    width: auto;
+    padding: 14px 3.6cqw;
+    font-size: 18px;
   }
 }
 
-.hero h1 em {
-  font-style: normal;
-  color: var(--lilac-2);
-}
-
-.hero p {
-  max-width: 58ch;
-  margin: 0;
-  font-size: clamp(17px, 2vw, 20px);
-  color: var(--muted);
-}
-
-.hero .cta {
-  margin-top: 22px;
+@media (prefers-reduced-motion: reduce) {
+  .poster {
+    transition: none;
+  }
 }

@@ -148,7 +148,7 @@ export const SoftwareFactory = () => (
         </p>
       </div>
       <div className="cta" style={{ marginTop: "22px" }}>
-        <a className="btn primary" href="/#contact">
+        <a className="btn primary" href="mailto:alex@chptrs.tech">
           WORK WITH ME
         </a>
       </div>
