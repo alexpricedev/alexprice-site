@@ -15,6 +15,6 @@
       "@server/*": ["./src/server/*"]
     }
   },
-  "include": ["src/**/*", "scripts/**/*.ts", ".railway/**/*.ts", ".claude/hooks/**/*"],
+  "include": ["src/**/*", "scripts/**/*.ts", ".claude/hooks/**/*"],
   "exclude": ["node_modules", "dist"]
 }

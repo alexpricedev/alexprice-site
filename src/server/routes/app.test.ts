@@ -7,7 +7,7 @@ const PATHS = Object.keys(appRoutes);
 describe("appRoutes", () => {
   test("answers the two pages and every SEO artefact", () => {
     expect(PATHS).toContain("/");
-    expect(PATHS).toContain("/software-factory");
+    expect(PATHS).toContain("/about");
     expect(PATHS).toContain("/robots.txt");
     expect(PATHS).toContain("/sitemap.xml");
     expect(PATHS).toContain("/llms.txt");

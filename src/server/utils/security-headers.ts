@@ -12,22 +12,25 @@ import { maintenanceResponse } from "./maintenance";
 
 const isProduction = process.env.NODE_ENV === "production";
 
-// Content Security Policy. Enforcing, but deliberately host-allowlist based
-// rather than nonce + 'strict-dynamic': the page ships inline JSON-LD. The inline block forces 'unsafe-inline' here. The real wins this still buys:
-// frame-ancestors (clickjacking), object-src/base-uri lockdown, a tight source
-// allowlist, and upgrade-insecure-requests. Hardening to nonce + 'strict-dynamic'
-// (which lets us drop 'unsafe-inline') is the documented follow-up.
+// Content Security Policy. Enforcing, and host-allowlist based: every script is
+// same-origin and none is inline, so 'self' is the whole script policy — an
+// injected `<script>` or `onclick=` is refused by the browser even if it reaches
+// the page. The JSON-LD block is not a script to the browser (its type is a data
+// block, never executed) and needs no allowance. Styles keep 'unsafe-inline' for
+// the inline `style` attributes in templates; an injected style is a far smaller
+// prize. The rest: frame-ancestors (clickjacking), object-src/base-uri lockdown,
+// a tight source allowlist, and upgrade-insecure-requests.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "base-uri 'none'",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "img-src 'self' data:",
-  // The two webfonts load from Google Fonts (see FONTS_HREF in layouts.tsx):
+  // The webfont loads from Google Fonts (see FONTS_HREF in layouts.tsx):
   // gstatic.com serves the font files, googleapis.com the stylesheet.
   "font-src 'self' https://fonts.gstatic.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self'",
   "connect-src 'self'",
   // Production only, like HSTS below: WebKit applies the upgrade to
   // http://localhost subresources too (Chrome exempts localhost), so in dev it
@@ -124,6 +127,16 @@ export const withSecurityHeaders = (res: Response): Response => {
   // own tag keeps it.
   if (!indexingAllowed() && !res.headers.has(ROBOTS_TAG)) {
     res.headers.set(ROBOTS_TAG, BLOCK_INDEXING);
+  }
+  // Keep the back button, the back-forward cache and intermediaries from
+  // answering a navigation with a page from before the last deploy: its
+  // fingerprinted bundle URLs no longer exist. Gated on Content-Type, not a file
+  // extension; a route that sets its own Cache-Control keeps it.
+  if (
+    !res.headers.has("Cache-Control") &&
+    res.headers.get("Content-Type")?.includes("text/html")
+  ) {
+    res.headers.set("Cache-Control", "no-store");
   }
   return res;
 };

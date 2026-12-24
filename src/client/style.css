@@ -9,4 +9,5 @@
 
 /* Page styles */
 @import "./pages/home.css";
-@import "./pages/software-factory.css";
+@import "./pages/about.css";
+@import "./pages/error.css";

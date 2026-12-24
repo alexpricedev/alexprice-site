@@ -35,14 +35,12 @@ export const indexingAllowed = (): boolean =>
 
 export const SITE_NAME = "Alex Price";
 export const SITE_DESCRIPTION =
-  "Alex Price — helping startups build software factories: agent pipelines that turn tickets into reviewed pull requests, with humans at both ends.";
-export const SITE_TAGLINE =
-  "Helping teams build the factory that builds their software.";
+  "Alex Price builds software with early-stage founders at CHPTRS, and coaches people one to one who are building their own with AI.";
 
 // Public, indexable routes included in the sitemap. Kept in sync with the route
 // table in routes/app.tsx by a drift test, so a new page can't silently go
 // unlisted.
-export const SITEMAP_PATHS = ["/", "/software-factory"] as const;
+export const SITEMAP_PATHS = ["/", "/about"] as const;
 
 // Absolute URL for a site-relative path. Exported so llms-txt.ts resolves against
 // the same origin rather than keeping its own copy of this line.
@@ -124,9 +122,9 @@ export const buildRobotsTxt = (): string => {
 };
 
 // Web app manifest. `name`/`short_name` follow SITE_NAME so a rename is one edit.
-// The site is dark-only, so the colours match --bg from the dark palette in
-// base.css (and THEME_COLOR in layouts.tsx). The 512px icon doubles as the
-// maskable icon.
+// The app opens on the home page, so the colours match its background (--ground in
+// base.css, THEME_COLOR in layouts.tsx). The 512px icon doubles as the maskable
+// icon.
 export const buildWebManifest = (): string =>
   JSON.stringify({
     name: SITE_NAME,
@@ -135,8 +133,8 @@ export const buildWebManifest = (): string =>
     start_url: "/",
     scope: "/",
     display: "standalone",
-    theme_color: "#1E1B2E",
-    background_color: "#1E1B2E",
+    theme_color: "#D6D6D6",
+    background_color: "#D6D6D6",
     icons: [
       {
         src: "/android-chrome-192x192.png",

@@ -1,24 +1,25 @@
 import type { ComponentChildren } from "preact";
 
 import { getAssetUrl } from "../services/assets";
+import { layoutBundles } from "../services/bundles";
 import {
   absolute,
   indexingAllowed,
   SITE_DESCRIPTION,
-  SITE_NAME,
   siteStructuredData,
   siteUrl,
 } from "../services/seo";
 
-// The two webfonts the design is built on. Loaded from Google Fonts with a
-// preconnect, which means the CSP has to allow fonts.googleapis.com (style) and
-// fonts.gstatic.com (font) — see utils/security-headers.ts.
-const FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=VT323&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap";
+// Light-only, and nothing follows the OS preference (`color-scheme: light` in
+// base.css). The browser chrome colour matches --ground there.
+const THEME_COLOR = "#D6D6D6";
 
-// The site is dark-only (see `color-scheme: dark` in base.css), so theme-color
-// matches --bg from the dark palette rather than shipping light/dark variants.
-const THEME_COLOR = "#1E1B2E";
+// Loaded from Google Fonts with a preconnect, which means the CSP has to allow
+// fonts.googleapis.com (style) and fonts.gstatic.com (font) — see
+// utils/security-headers.ts. `display=block` because the home page's words are
+// sized to Anybody's exact widths, so a fallback face would burst out of them.
+const FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=block";
 
 const canonicalUrl = (path?: string): string =>
   path ? absolute(path) : siteUrl();
@@ -37,8 +38,8 @@ interface HeadMetaProps {
   noindex?: boolean;
 }
 
-// Shared <head> essentials for both Layout and ErrorLayout, so the two can't
-// drift out of sync (e.g. one missing the description or canonical tag).
+// Shared <head> essentials for every layout, so they can't drift
+// out of sync (e.g. one missing the description or canonical tag).
 function HeadMeta({
   title,
   description,
@@ -57,7 +58,7 @@ function HeadMeta({
       {blocksIndexing(noindex) && (
         <meta name="robots" content="noindex, nofollow" />
       )}
-      <meta name="color-scheme" content="dark" />
+      <meta name="color-scheme" content="light" />
       <meta name="theme-color" content={THEME_COLOR} />
       <link rel="canonical" href={canonicalUrl(canonicalPath)} />
       <link
@@ -90,18 +91,14 @@ function HeadMeta({
         crossOrigin="anonymous"
       />
       <link rel="stylesheet" href={FONTS_HREF} />
-      <link rel="stylesheet" href={getAssetUrl("/assets/main.css")} />
+      {layoutBundles("css").map(({ name }) => (
+        <link
+          key={name}
+          rel="stylesheet"
+          href={getAssetUrl(`/assets/${name}`)}
+        />
+      ))}
     </>
-  );
-}
-
-// Shared site footer for the full Layout and the ErrorLayout.
-function SiteFooter() {
-  return (
-    <footer>
-      <span>© 2026 ALEX PRICE · INFINITE CHAPTERS LTD</span>
-      <span>BUILT BY HAND, RUN BY THE FACTORY</span>
-    </footer>
   );
 }
 
@@ -114,16 +111,19 @@ interface LayoutProps {
   noindex?: boolean;
 }
 
+// A public page: the shared head plus the share tags and JSON-LD that an error page
+// leaves out. No page has any client JavaScript today; a script added to `BUNDLES`
+// is rendered here.
 export function Layout({
   title,
-  page,
-  children,
   description = SITE_DESCRIPTION,
   canonicalPath,
   noindex,
+  page,
+  children,
 }: LayoutProps) {
   return (
-    <html lang="en" style={{ colorScheme: "dark" }}>
+    <html lang="en">
       <head>
         <HeadMeta
           title={title}
@@ -148,17 +148,14 @@ export function Layout({
         )}
       </head>
       <body data-page={page}>
-        <div className="wrap">
-          <header className="masthead">
-            <a className="brand" href="/">
-              <span className="bit" aria-hidden="true" />
-              {SITE_NAME}
-            </a>
-          </header>
-          {children}
-          <SiteFooter />
-        </div>
-        <script type="module" src={getAssetUrl("/assets/main.js")} />
+        {children}
+        {layoutBundles("js").map(({ name }) => (
+          <script
+            key={name}
+            type="module"
+            src={getAssetUrl(`/assets/${name}`)}
+          />
+        ))}
       </body>
     </html>
   );
@@ -176,22 +173,11 @@ interface ErrorLayoutProps {
 // content.
 export function ErrorLayout({ title, children }: ErrorLayoutProps) {
   return (
-    <html lang="en" style={{ colorScheme: "dark" }}>
+    <html lang="en">
       <head>
         <HeadMeta title={title} description={SITE_DESCRIPTION} noindex />
       </head>
-      <body data-page="error">
-        <div className="wrap">
-          <header className="masthead">
-            <a className="brand" href="/">
-              <span className="bit" aria-hidden="true" />
-              {SITE_NAME}
-            </a>
-          </header>
-          <main>{children}</main>
-          <SiteFooter />
-        </div>
-      </body>
+      <body data-page="error">{children}</body>
     </html>
   );
 }

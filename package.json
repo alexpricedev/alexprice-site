@@ -3,38 +3,31 @@
   "description": "Alex Price's personal site — server-rendered Preact JSX on Bun.",
   "version": "0.1.0",
   "engines": {
-    "bun": ">=1.4.0"
+    "bun": ">=1.5.0"
   },
   "scripts": {
-    "build": "bun run build:client && bun run build:css",
-    "build:client": "bun build ./src/client/main.ts --outdir ./dist/assets --minify",
-    "build:css": "bun build ./src/client/style.css --outdir ./dist/assets --entry-naming main.css --minify",
-    "start": "bun --no-env-file run src/server/main.ts",
-    "dev": "bun run build && bun run --parallel --no-orphans dev:client dev:server dev:css",
-    "dev:client": "bun --watch build ./src/client/main.ts --outdir ./dist/assets",
+    "build": "bun run scripts/build-assets.ts",
+    "start": "bun --no-env-file --disallow-code-generation-from-strings run src/server/main.ts",
+    "dev": "bun run build && bun run --parallel --no-orphans dev:server dev:assets",
     "dev:server": "bun --watch run src/server/main.ts",
-    "dev:css": "bun build ./src/client/style.css --outdir ./dist/assets --entry-naming main.css --watch",
+    "dev:assets": "bun run scripts/build-assets.ts --watch",
     "test": "NODE_ENV=test bun test --isolate src",
     "commit": "git add --all && git commit",
     "wip": "bash scripts/wip",
     "lint": "biome check src",
     "lint:write": "biome check src --write",
-    "typecheck": "bun --bun tsc --noEmit",
+    "typecheck": "bun check --no-script",
     "check": "bun run lint && bun run typecheck",
     "audit": "bun audit --audit-level=high",
-    "prepare": "husky"
+    "prepare": "sh scripts/install-hooks"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@types/bun": "1.4.5",
-    "@types/node": "^26.6.12",
-    "husky": "9.1.7",
-    "railway": "^3.22.0",
-    "typescript": "^7.0.2"
+    "@types/bun": "1.5.0",
+    "@types/node": "26.6.12"
   },
   "dependencies": {
-    "gsap": "^3.15.1",
-    "preact": "^11.3.0",
-    "preact-render-to-string": "^6.8.4"
+    "preact": "11.3.0",
+    "preact-render-to-string": "6.8.4"
   }
 }

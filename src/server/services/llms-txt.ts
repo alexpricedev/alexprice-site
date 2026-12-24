@@ -19,13 +19,13 @@ const PAGES: LlmsPage[] = [
     path: "/",
     title: "Alex Price",
     description:
-      "Alex Price helps startups move from using coding agents to running them: a pipeline that turns tickets into reviewed pull requests, with humans at both ends.",
+      "Who Alex Price is, with links to CHPTRS, his studio with Annette Lyn O'Neil, and his one-to-one coaching.",
   },
   {
-    path: "/software-factory",
-    title: "Software factory",
+    path: "/about",
+    title: "About",
     description:
-      "What a software factory is: a repeatable loop of AI agents that plan, build and review work, with people approving the plan and signing off the change.",
+      "What a coaching customer says, scaling Ecologi, his side projects (Airlock, BilletDB and Billet) and travelling full time.",
   },
 ];
 

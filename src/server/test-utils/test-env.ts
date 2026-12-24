@@ -11,6 +11,10 @@
 // leak into the suite.
 
 const TEST_ENV: Record<string, string> = {
+  // Logs are pretty when a terminal is reading, and a developer's terminal is
+  // reading the suite. Plain is the format the assertions are written against.
+  LOG_FORMAT: "plain",
+
   PORT: "3000",
   APP_URL: "http://localhost:3000",
 };

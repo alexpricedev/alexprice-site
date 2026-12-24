@@ -7,8 +7,10 @@ import { renderToString } from "preact-render-to-string";
 
 export const render = (
   element: JSX.Element,
-  // Content-specific extras only. Content-Type is set here and can't be
-  // overridden.
+  // Content-specific extras only. HTML gets `Cache-Control: no-store` from
+  // `withSecurityHeaders`, so an extra is only needed to *relax* it, e.g.
+  // `{ "Cache-Control": "public, max-age=60" }`. Content-Type is set here and
+  // can't be overridden.
   headers: Record<string, string> = {},
 ): Response =>
   new Response(`<!DOCTYPE html>${renderToString(element)}`, {

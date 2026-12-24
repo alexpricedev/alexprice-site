@@ -33,6 +33,8 @@ registry:
 
 builder:
   arch: amd64
+  args:
+    BUN_VERSION: <%= File.read(".bun-version").strip %>
 
 env:
   clear:

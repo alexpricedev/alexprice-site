@@ -20,17 +20,15 @@ export const ErrorPage = ({
   showHome = true,
 }: ErrorPageProps) => (
   <ErrorLayout title={`${heading} · ${SITE_NAME}`}>
-    <section className="error-page">
+    <main className="error-page">
       <p className="error-status">{status}</p>
       <h1>{heading}</h1>
-      <p className="lead">{message}</p>
+      <p className="error-message">{message}</p>
       {showHome && (
         <p className="error-actions">
-          <a className="btn primary" href="/">
-            Back to homepage
-          </a>
+          <a href="/">Back to homepage</a>
         </p>
       )}
-    </section>
+    </main>
   </ErrorLayout>
 );

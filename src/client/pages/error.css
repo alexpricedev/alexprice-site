@@ -1,0 +1,36 @@
+/* Error pages: the status as the big word, and one way out. */
+
+.error-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: max(18px, 1.6vw) max(3.6vw, 14px) max(28px, 2.2vw);
+  font-size: 18px;
+}
+
+.error-status {
+  margin: auto 0 0;
+  font-size: min(44vw, 50vh);
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.error-page h1 {
+  margin: 0.8em 0 0.25em;
+  font-size: 1.42em;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.error-page p {
+  text-wrap: pretty;
+}
+
+.error-message {
+  max-width: 44ch;
+  margin: 0;
+}
+
+.error-actions {
+  margin: 0.8em 0 0;
+}
