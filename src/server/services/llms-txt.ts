@@ -21,6 +21,12 @@ const PAGES: LlmsPage[] = [
     description:
       "Who Alex Price is, with links to CHPTRS, his studio with Annette Lyn O'Neil, and his one-to-one coaching.",
   },
+  {
+    path: "/about",
+    title: "About",
+    description:
+      "What a coaching customer says, and his side projects: Airlock, BilletDB and Billet.",
+  },
 ];
 
 const RESOURCES: LlmsPage[] = [

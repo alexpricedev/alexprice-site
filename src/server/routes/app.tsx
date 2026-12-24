@@ -1,4 +1,5 @@
 import {
+  about,
   home,
   llmsTxt,
   robotsTxt,
@@ -10,6 +11,7 @@ import { createRouteHandler } from "../utils/route-handler";
 
 export const appRoutes = {
   "/": createRouteHandler({ GET: home.index }),
+  "/about": createRouteHandler({ GET: about.index }),
   "/robots.txt": robotsTxt.index,
   "/site.webmanifest": webmanifest.index,
   "/sitemap.xml": sitemap.index,

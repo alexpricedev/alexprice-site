@@ -129,6 +129,13 @@
   font-weight: 800;
 }
 
+.about-link {
+  position: absolute;
+  top: 1.6cqw;
+  right: 1.9cqw;
+  font-size: max(17px, 1.5cqw);
+}
+
 .offer {
   position: absolute;
   bottom: 2.2cqw;
@@ -221,6 +228,12 @@
   .signature {
     top: 18px;
     left: 3.6cqw;
+    font-size: 19px;
+  }
+
+  .about-link {
+    top: 18px;
+    right: 3.6cqw;
     font-size: 19px;
   }
 

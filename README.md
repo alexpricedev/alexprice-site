@@ -1,7 +1,7 @@
 # alexprice-site
 
 Alex Price's personal site: a one-screen home page that points to CHPTRS and to his
-coaching, server-rendered from Preact JSX on Bun. It ships no client JavaScript.
+coaching, and an About page with his side projects, server-rendered from Preact JSX on Bun. It ships no client JavaScript.
 
 There is no database, no auth and no forms. Requests flow route → controller →
 template, and the only state is the request itself. The interesting parts are the
@@ -46,6 +46,7 @@ src/
       robots-txt.ts  sitemap.ts  llms-txt.ts  security-txt.ts  webmanifest.ts
     templates/
       home.tsx              the home page
+      about.tsx             a customer's words, then the side projects
       error.tsx             404 / 500 / 503
     components/
       layouts.tsx           <head> and body (Layout, ErrorLayout)
@@ -71,6 +72,7 @@ src/
     base.css                colours and element defaults
     pages/
       home.css              the home page
+      about.css             the About page
       error.css             404 / 500 / 503
 public/                     favicons, og-image, logo (served from disk)
 ```

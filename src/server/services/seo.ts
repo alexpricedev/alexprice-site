@@ -40,7 +40,7 @@ export const SITE_DESCRIPTION =
 // Public, indexable routes included in the sitemap. Kept in sync with the route
 // table in routes/app.tsx by a drift test, so a new page can't silently go
 // unlisted.
-export const SITEMAP_PATHS = ["/"] as const;
+export const SITEMAP_PATHS = ["/", "/about"] as const;
 
 // Absolute URL for a site-relative path. Exported so llms-txt.ts resolves against
 // the same origin rather than keeping its own copy of this line.

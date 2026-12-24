@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { renderToString } from "preact-render-to-string";
 import { SITE_NAME } from "../services/seo";
+import { About } from "./about";
 import { Home } from "./home";
 
 describe("Home", () => {
@@ -21,6 +22,10 @@ describe("Home", () => {
     expect(html).toContain('role="img" aria-label="Software"');
   });
 
+  test("links to the About page", () => {
+    expect(html).toContain('href="/about"');
+  });
+
   test("sets data-page, so a stylesheet or script can tell the pages apart", () => {
     expect(html).toContain('data-page="home"');
   });
@@ -33,5 +38,35 @@ describe("Home", () => {
     expect(html).toContain('name="color-scheme" content="light"');
     expect(html).toContain('name="theme-color" content="#D6D6D6"');
     expect(html).not.toContain("prefers-color-scheme");
+  });
+});
+
+describe("About", () => {
+  const html = renderToString(<About />);
+
+  // A customer said this, so an edit that changes it is wrong, not a tidy-up.
+  test("quotes the customer word for word, with the cut marked", () => {
+    expect(html).toContain("“My productivity</span>");
+    expect(html).toContain("has tripled.</span>");
+    expect(html).toContain(
+      "… I’ve been able to invoice twice the amount as I did last month, and the customer’s happy.”",
+    );
+  });
+
+  test("links to each side project, to coaching and home", () => {
+    for (const href of [
+      "https://airlock.build",
+      "https://billetdb.com",
+      "https://billet.alexprice.dev",
+      "mailto:alex@chptrs.tech?subject=Coaching",
+      "/",
+    ]) {
+      expect(html).toContain(`href="${href}"`);
+    }
+  });
+
+  test("has one page heading and no script", () => {
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).not.toContain("<script");
   });
 });

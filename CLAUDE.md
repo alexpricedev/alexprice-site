@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A server-rendered personal site on Bun + Preact JSX. One page, no database, no
+A server-rendered personal site on Bun + Preact JSX. Two pages, no database, no
 auth, no forms, no client JavaScript. Requests flow route → controller → template. `README.md` has the
 directory tree; the code is the spec for everything else. This file is for the
 things you can't learn by reading the repo.
@@ -63,13 +63,16 @@ and nothing in `package.json`; `Layout` renders its tag and `ErrorLayout` never 
 
 A new page's CSS is an `@import` in `style.css`.
 
-### The home page's words are measured
+### The big words are measured
 
 The home page's big words fill their columns through Anybody's width axis, not letter-spacing.
 Each word has two constants in its `font-variation-settings`, fitted to that word
 in that font. **Changing a word means measuring them again**: set the word at two
 `wdth` values, read its advance in em at each, and fit the line. No test sees this
 going wrong, so check both hover states and a phone width in a browser.
+
+The About page's two quote lines are fitted the same way, by `font-size`. The quote is what a
+customer said, word for word, with an ellipsis where it was cut: don't tidy it.
 
 ### The font is third-party; the CSP reflects that
 
@@ -95,8 +98,8 @@ header and in the meta tag `layouts.tsx` renders. `robots.txt` keeps crawling
 `noindex` prop must open the switch first — `withIndexingAllowed` in
 `test-utils/helpers.ts`.
 
-Deliberately noindexed routes and assets simply don't exist here: the only public
-page is `/`.
+Deliberately noindexed routes and assets simply don't exist here: the public
+pages are `/` and `/about`.
 
 ### Adding a page touches four files
 

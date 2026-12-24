@@ -1,3 +1,4 @@
+export { about } from "./about";
 export { home } from "./home";
 export { llmsTxt } from "./llms-txt";
 export { robotsTxt } from "./robots-txt";

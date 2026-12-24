@@ -7,6 +7,9 @@ export const Home = () => (
     <main className="landing">
       <div className="poster">
         <h1 className="signature">Alex Price</h1>
+        <a className="about-link" href="/about">
+          About
+        </a>
         <div className="software" role="img" aria-label="Software">
           <span className="word soft">SOFT</span>
           <span className="word ware">WARE</span>
