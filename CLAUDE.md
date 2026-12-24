@@ -67,6 +67,10 @@ under `prefers-reduced-motion`, that still frame is the whole answer — the cli
 returns before touching anything. Otherwise it clears the frame (`#items`,
 `#todo`, `#prs`) and drives GSAP. Keep that order: clear first, animate second.
 
+Every bundle is named once, in `BUNDLES` (`src/server/services/bundles.ts`): the
+build, the dev watchers, fingerprinting and the layouts' tags all read it, so a new
+bundle is one entry there and nothing in `package.json`.
+
 GSAP is a **dependency bundled into `main.js`**, not a CDN script — that is why
 the CSP can stay `script-src 'self'`. `IntersectionObserver` pauses
 `gsap.globalTimeline` while a diagram is off screen, so an animation that looks
@@ -82,7 +86,8 @@ The two webfonts (VT323, Nunito Sans) load from Google Fonts. The CSP therefore
 allows `fonts.googleapis.com` (style) and `fonts.gstatic.com` (font), and
 `layouts.tsx` emits the matching `preconnect`s. Any *script* you add must be
 self-hosted or bundled, or it needs a CSP entry and an SRI `integrity` hash —
-otherwise it is silently blocked in the browser but passes every test.
+otherwise it is silently blocked in the browser but passes every test. That covers
+inline scripts and `onclick=` too: `script-src` is `'self'` and nothing else.
 
 ### Security headers and CSP are centralised
 
@@ -116,7 +121,9 @@ added to `SITEMAP_PATHS` in `src/server/services/seo.ts` **and** the page list i
 
 `initAssets()` and `getAssetUrl()` no-op unless `NODE_ENV=production`, so asset
 URLs differ between dev and prod. In production the files must already exist in
-`dist/assets` or startup throws — the Railway build runs `bun run build` first.
+`dist/assets` or startup throws — the Docker build runs `bun run build` first.
+`initAssets()` also compresses each bundle once and serves it from memory, so a
+running production server doesn't see a rebuild until it restarts.
 
 The un-hashed dev bundle is served by `serveDevBundle`
 (`src/server/utils/static-files.ts`), not `serveFile`, and that distinction is
@@ -128,6 +135,15 @@ bundle it expects but can't find, while `/assets/typo.js` stays a 404.
 
 Anything that reads or writes `dist/assets` in a test must call
 `setAssetsDirForTest()` first — never point it at the real `dist/assets`.
+
+### The upstream release is in `.billet-version`
+
+This site is a fork of Billet with the database, auth and forms removed. One line
+of `.billet-version` says which release it is on; `package.json`'s `version` is the
+site's own. Bump it only when merging a newer Billet.
+
+`bun run start` passes `--disallow-code-generation-from-strings`, so `eval` and
+`new Function` throw in production, in dependencies too, while working in dev.
 
 ### Env is validated at boot and `APP_URL` is load-bearing
 

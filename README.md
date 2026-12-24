@@ -29,7 +29,7 @@ workspace's own port so several workspaces can run at once.
 | `bun run build` | Production build of the client JS and CSS into `dist/assets` |
 | `bun run start` | Run the server without the dev watchers |
 | `bun run test` | The suite (`bun test --isolate src`) |
-| `bun run check` | Lint (Biome) + typecheck (tsc) |
+| `bun run check` | Lint (Biome) + typecheck (`bun check`) |
 | `bun run lint:write` | Lint and auto-format |
 | `bun run audit` | Dependency audit at `--audit-level=high` |
 | `bun run wip` | Per-worktree WIP snapshots (see "The stash is shared") |
@@ -58,6 +58,7 @@ src/
       seo.ts                identity, canonical origin, robots/sitemap/manifest/JSON-LD
       llms-txt.ts           the /llms.txt body
       security-txt.ts       the /.well-known/security.txt body
+      bundles.ts            the client bundles, in one list
       assets.ts             production asset fingerprinting
       logger.ts
     utils/
@@ -123,14 +124,19 @@ Optional: `SITE_URL`, `ALLOW_INDEXING`, `SECURITY_CONTACT`, `MAINTENANCE_MODE`,
 
 ## Deploying
 
-`.railway/railway.ts` is the Railway Infrastructure-as-Code definition: the build
-and start commands, the `/health` check, and the environment contract. Run
-`railway config plan` then `railway config apply`. The only resource is the web
-service; there is no database to link.
+Merging to `main` runs CI and then deploys production to chptrs-1 with Kamal
+(`.github/workflows/deploy.yml`). `config/deploy.yml` holds the host, the
+`/health` check and the environment; the `Dockerfile` builds the image on the Bun
+version in `.bun-version`.
 
-Set `ALLOW_INDEXING=true` on the production host (and only there), and point a
-custom domain at the service and set `SITE_URL` to it so the canonical URLs don't
-drift to the `*.up.railway.app` name.
+To let search engines in, set `ALLOW_INDEXING: "true"` in `config/deploy.yml`.
+
+## Upgrading Billet
+
+The site is built on [Billet](https://github.com/alexpricedev/billet), with the
+database, auth and forms taken out. `.billet-version` records which release it is
+on. To upgrade, read each release above that one in Billet's `CHANGELOG.md` and
+merge the files that exist here.
 
 ## Security
 

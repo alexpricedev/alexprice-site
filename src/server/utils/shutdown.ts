@@ -11,8 +11,8 @@ type ShutdownDeps = {
  * Register SIGTERM/SIGINT handlers that drain the server before exiting.
  *
  * Without this, every deploy severs in-flight requests: the platform sends
- * SIGTERM and Bun's default disposition kills the process mid-response. On Bun
- * 1.4 `server.stop()` closes idle keep-alives immediately, lets busy
+ * SIGTERM and Bun's default disposition kills the process mid-response. Since
+ * Bun 1.4 `server.stop()` closes idle keep-alives immediately, lets busy
  * connections finish the response they're on, and resolves when the last one
  * closes — which is what makes draining worth doing at all.
  *
@@ -51,7 +51,9 @@ export const registerShutdown = ({
   const shutdown = async (signal: string): Promise<void> => {
     if (draining) return;
     draining = true;
-    log.info("server", `${signal} received, draining`);
+    // `bun --watch` sends this on every save, so in a dev terminal it is one
+    // line of noise per restart; a captured log keeps it.
+    log.detail("server", `${signal} received, draining`);
 
     await step("server drain", () => server.stop());
 

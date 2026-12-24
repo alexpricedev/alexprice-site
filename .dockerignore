@@ -1,11 +1,11 @@
 .git
 .github
-.husky
+.githooks
+.worktrees
 .claude
 .conductor
 .context
 .kamal
-.railway
 node_modules
 dist
 coverage

@@ -44,13 +44,18 @@ const dispatch =
 // HTML routes. The 405 body stays plain text — it is read by a person poking at
 // a URL, not by a program. Every route in this app is a GET, but a bare handler
 // in a Bun routes map answers *every* method, so pages still go through here.
+// The explicit text/plain keeps the body readable: a string with no Content-Type
+// becomes application/octet-stream, which a browser downloads instead of showing.
 export function createRouteHandler(handlers: MethodHandlers) {
   return dispatch(
     handlers,
     () =>
       new Response("Method not allowed", {
         status: 405,
-        headers: allowHeader(handlers),
+        headers: {
+          ...allowHeader(handlers),
+          "Content-Type": "text/plain; charset=utf-8",
+        },
       }),
   );
 }

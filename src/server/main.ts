@@ -1,6 +1,6 @@
 import { appRoutes } from "./routes/app";
 import { initAssets, warnOnMissingDevBundles } from "./services/assets";
-import { log } from "./services/logger";
+import { link, log } from "./services/logger";
 import { validateEnv } from "./utils/env";
 import { render500 } from "./utils/errors";
 import { handleFallback } from "./utils/fallback";
@@ -30,11 +30,14 @@ const server = Bun.serve({
     try {
       return withSecurityHeaders(render500());
     } catch {
-      return new Response("Internal Server Error", { status: 500 });
+      return new Response("Internal Server Error", {
+        status: 500,
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      });
     }
   },
 });
 
 registerShutdown({ server });
 
-log.info("server", `Listening on port ${server.port}`);
+log.info("server", `Listening on ${link(`http://localhost:${server.port}`)}`);

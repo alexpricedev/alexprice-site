@@ -1,9 +1,12 @@
-# Keep the tag in step with .bun-version.
-ARG BUN_VERSION=1.4.0
+# .bun-version is the only place the version is written: config/deploy.yml passes
+# it in, and the check below stops a build that was given a different one.
+#   docker build --build-arg BUN_VERSION="$(cat .bun-version)" .
+ARG BUN_VERSION
 
 FROM oven/bun:${BUN_VERSION} AS build
 WORKDIR /app
-COPY package.json bun.lock ./
+COPY package.json bun.lock .bun-version ./
+RUN [ "$(bun --version)" = "$(cat .bun-version)" ] || { echo "Image has Bun $(bun --version), .bun-version says $(cat .bun-version)" >&2; exit 1; }
 RUN bun install --frozen-lockfile --ignore-scripts
 COPY . .
 RUN bun run build

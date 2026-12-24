@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
 
 import { getAssetUrl } from "../services/assets";
+import { layoutBundles } from "../services/bundles";
 import {
   absolute,
   indexingAllowed,
@@ -90,7 +91,13 @@ function HeadMeta({
         crossOrigin="anonymous"
       />
       <link rel="stylesheet" href={FONTS_HREF} />
-      <link rel="stylesheet" href={getAssetUrl("/assets/main.css")} />
+      {layoutBundles("css").map(({ name }) => (
+        <link
+          key={name}
+          rel="stylesheet"
+          href={getAssetUrl(`/assets/${name}`)}
+        />
+      ))}
     </>
   );
 }
@@ -158,7 +165,13 @@ export function Layout({
           {children}
           <SiteFooter />
         </div>
-        <script type="module" src={getAssetUrl("/assets/main.js")} />
+        {layoutBundles("js").map(({ name }) => (
+          <script
+            key={name}
+            type="module"
+            src={getAssetUrl(`/assets/${name}`)}
+          />
+        ))}
       </body>
     </html>
   );

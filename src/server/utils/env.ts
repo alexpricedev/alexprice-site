@@ -72,5 +72,5 @@ export function validateEnv(): void {
     }
   }
 
-  log.info("env", "Environment variables validated");
+  log.detail("env", "Environment variables validated");
 }
