@@ -96,8 +96,7 @@ export const About = () => (
       <section className="travels">
         <h2 className="fitted travel">Now I travel full time</h2>
         <p className="lead">
-          For the skydiving, the adventure sports and the long distances, like
-          cycling from Land’s End to John O’Groats.
+          For the skydiving, the adventure sports and the long distances.
         </p>
         <div className="jump">
           <img
@@ -108,12 +107,6 @@ export const About = () => (
             loading="lazy"
             alt=""
           />
-          <svg className="ride" viewBox="0 0 312 1568" aria-hidden="true">
-            <path className="casing" d={RIDE_ROUTE} pathLength="1" />
-            <path d={RIDE_ROUTE} pathLength="1" />
-          </svg>
-          <span className="north">John O’Groats</span>
-          <span className="south">Land’s End</span>
           <img
             className="plane"
             src="/jump-plane.webp"
@@ -128,9 +121,24 @@ export const About = () => (
             width="475"
             height="762"
             loading="lazy"
-            alt="A skydiver, arms spread wide, falling away from the plane with the ride’s route trailing behind"
+            alt="A skydiver, arms spread wide, falling away from the plane"
           />
         </div>
+      </section>
+
+      <section className="ride">
+        <p className="fitted north" aria-hidden="true">
+          John O’Groats
+        </p>
+        <p className="lead">
+          And cycling the length of Britain, from Land’s End to John O’Groats.
+        </p>
+        <svg viewBox="0 0 312 1568" aria-hidden="true">
+          <path d={RIDE_ROUTE} pathLength="1" />
+        </svg>
+        <p className="fitted south" aria-hidden="true">
+          Land’s End
+        </p>
       </section>
     </main>
   </Layout>

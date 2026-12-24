@@ -57,6 +57,7 @@ describe("About", () => {
     expect(html).toContain('href="https://ecologi.com"');
     expect(html.replace(/<[^>]+>/g, "")).toContain("Zero to £20M");
     expect(html).toContain("Now I travel full time");
+    expect(html).toContain("cycling the length of Britain");
     // One picture in three layers: the skydiver describes it, the rest is scenery.
     expect(html.match(/<img/g)).toHaveLength(3);
     expect(html.match(/ alt="[^"]+"/g)).toHaveLength(1);

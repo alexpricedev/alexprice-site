@@ -76,12 +76,10 @@ customer said, word for word, with an ellipsis where it was cut: don't tidy it.
 
 ### The motion is all CSS, and the jump is one photo in layers
 
-The About page's last scene is a single photo cut into `jump-sky`, `jump-plane` and
+The About page's jump is a single photo cut into `jump-sky`, `jump-plane` and
 `jump-diver`, placed in `--u` (a hundredth of the photo's width) so the layers stay
-registered. The `fall` and `trail` keyframes were calculated from `RIDE_ROUTE`: the
-skydiver's centre follows the route's bends, and the line's dash offset ends just behind
-it. Change the route, the ride's position or the skydiver's size and both need working
-out again.
+registered. The ride below it is its own scene on purpose: the skydiving and the cycling
+are separate stories, so don't draw the route over the photo.
 
 Scroll-driven rules sit behind `@supports (animation-timeline: view())` and a
 reduced-motion query, and the base styles are the finished picture, so a browser without
