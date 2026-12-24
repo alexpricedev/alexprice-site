@@ -28,7 +28,9 @@ export const Home = () => (
             My studio with Annette Lyn O’Neil. We help early-stage founders test
             ideas, build fast and scale.
           </p>
-          <a href="https://chptrs.tech">chptrs.tech</a>
+          <a href="https://chptrs.tech" target="_blank" rel="noopener">
+            chptrs.tech
+          </a>
         </section>
         <div className="word taught">TAUGHT</div>
         <section className="offer coaching">

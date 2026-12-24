@@ -8,6 +8,91 @@
   color-scheme: light;
   --ground: #d6d6d6;
   --ink: #111111;
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: linear(
+    0,
+    0.066,
+    0.22,
+    0.411,
+    0.602,
+    0.769,
+    0.902,
+    0.997,
+    1.056,
+    1.086,
+    1.095,
+    1.089,
+    1.074,
+    1.056,
+    1.038,
+    1.022,
+    1.009,
+    1,
+    0.995,
+    0.992,
+    0.991,
+    0.992,
+    0.993,
+    0.995,
+    0.996,
+    0.998,
+    0.999,
+    1,
+    1
+  );
+}
+
+/* Between pages: the name and the link hold still while the new page wipes up over
+   the old one. A browser without this just changes page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.7s var(--glide) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.7s var(--glide) both;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.7s;
+  animation-timing-function: var(--glide);
+}
+
+@keyframes page-out {
+  to {
+    translate: 0 -12vh;
+    opacity: 0.4;
+  }
+}
+
+@keyframes page-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+/* Shared entrances. Only ever used behind a reduced-motion query. */
+@keyframes rise {
+  from {
+    translate: 0 3rem;
+    opacity: 0;
+  }
+}
+
+@keyframes unmask {
+  from {
+    translate: 0 100%;
+    clip-path: inset(-20% 0 120% 0);
+  }
+
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
 }
 
 * {

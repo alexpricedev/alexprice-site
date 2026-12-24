@@ -53,12 +53,13 @@ describe("About", () => {
     );
   });
 
-  test("tells the Ecologi and travelling story, with every photo described", () => {
+  test("tells the Ecologi and travelling story, with the picture described", () => {
     expect(html).toContain('href="https://ecologi.com"');
-    expect(html).toContain("Zero to £20M<");
+    expect(html.replace(/<[^>]+>/g, "")).toContain("Zero to £20M");
     expect(html).toContain("Now I travel full time");
-    expect(html.match(/<img/g)).toHaveLength(2);
-    expect(html.match(/ alt="[^"]+"/g)).toHaveLength(2);
+    // One picture in three layers: the skydiver describes it, the rest is scenery.
+    expect(html.match(/<img/g)).toHaveLength(3);
+    expect(html.match(/ alt="[^"]+"/g)).toHaveLength(1);
   });
 
   test("links to each side project, to coaching and home", () => {
@@ -76,5 +77,18 @@ describe("About", () => {
   test("has one page heading and no script", () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).not.toContain("<script");
+  });
+});
+
+describe("Links", () => {
+  test("open other sites in a new tab, and only other sites", () => {
+    const html = renderToString(<Home />) + renderToString(<About />);
+    const links = html.match(/<a [^>]*>/g) ?? [];
+    const outside = links.filter((link) => link.includes('href="https://'));
+
+    expect(outside).toHaveLength(5);
+    expect(links.filter((link) => link.includes('target="_blank"'))).toEqual(
+      outside,
+    );
   });
 });

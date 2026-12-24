@@ -74,6 +74,20 @@ going wrong, so check both hover states and a phone width in a browser.
 The About page's full-width lines (`.fitted`) are fitted the same way, by `font-size`. The quote is what a
 customer said, word for word, with an ellipsis where it was cut: don't tidy it.
 
+### The motion is all CSS, and the jump is one photo in layers
+
+The About page's last scene is a single photo cut into `jump-sky`, `jump-plane` and
+`jump-diver`, placed in `--u` (a hundredth of the photo's width) so the layers stay
+registered. The `fall` and `trail` keyframes were calculated from `RIDE_ROUTE`: the
+skydiver's centre follows the route's bends, and the line's dash offset ends just behind
+it. Change the route, the ride's position or the skydiver's size and both need working
+out again.
+
+Scroll-driven rules sit behind `@supports (animation-timeline: view())` and a
+reduced-motion query, and the base styles are the finished picture, so a browser without
+them shows a complete page. Keep it that way round. Don't animate `font-size`: the
+baseline snaps to whole pixels and the text shivers. Use `scale`.
+
 ### The font is third-party; the CSP reflects that
 
 Anybody loads from Google Fonts. The CSP therefore allows `fonts.googleapis.com`

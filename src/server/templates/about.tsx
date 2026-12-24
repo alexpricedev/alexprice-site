@@ -62,12 +62,17 @@ export const About = () => (
       </figure>
 
       <section className="story">
-        <h2 className="fitted scaled">Zero to £20M</h2>
+        <h2 className="fitted scaled">
+          Zero to £<span className="count">20</span>M
+        </h2>
         <p className="lead">
-          I co-founded <a href="https://ecologi.com">Ecologi</a>, the climate
-          action platform, and was its CTO. Our best year brought in £20M. We
-          reached 18,000 business customers and LinkedIn’s list of the UK’s top
-          startups in 2022. Then I exited.
+          I co-founded{" "}
+          <a href="https://ecologi.com" target="_blank" rel="noopener">
+            Ecologi
+          </a>
+          , the climate action platform, and was its CTO. Our best year brought
+          in £20M, our community has funded 95 million trees, and in 2022 we
+          made LinkedIn’s top 10 UK startups, alongside Monzo and Revolut.
         </p>
       </section>
 
@@ -79,40 +84,51 @@ export const About = () => (
               <h3>{name}</h3>
               <div>
                 <p>{description}</p>
-                <a href={href}>{new URL(href).host}</a>
+                <a href={href} target="_blank" rel="noopener">
+                  {new URL(href).host}
+                </a>
               </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="story travels">
+      <section className="travels">
         <h2 className="fitted travel">Now I travel full time</h2>
         <p className="lead">
           For the skydiving, the adventure sports and the long distances, like
           cycling from Land’s End to John O’Groats.
         </p>
-        <div className="trips">
+        <div className="jump">
           <img
-            src="/skydive-exit.webp"
-            width="900"
-            height="1600"
+            className="sky"
+            src="/jump-sky.webp"
+            width="1368"
+            height="1860"
             loading="lazy"
-            alt="A skydiver with arms spread wide just after leaving the plane, which is still overhead"
+            alt=""
           />
-          <div className="ride">
-            <span>John O’Groats</span>
-            <svg viewBox="0 0 312 1568" aria-hidden="true">
-              <path d={RIDE_ROUTE} />
-            </svg>
-            <span>Land’s End</span>
-          </div>
+          <svg className="ride" viewBox="0 0 312 1568" aria-hidden="true">
+            <path className="casing" d={RIDE_ROUTE} pathLength="1" />
+            <path d={RIDE_ROUTE} pathLength="1" />
+          </svg>
+          <span className="north">John O’Groats</span>
+          <span className="south">Land’s End</span>
           <img
-            src="/skydive-planet.webp"
-            width="900"
-            height="1600"
+            className="plane"
+            src="/jump-plane.webp"
+            width="374"
+            height="300"
             loading="lazy"
-            alt="Two skydivers in freefall, with the fields and clouds below curved into a small planet"
+            alt=""
+          />
+          <img
+            className="diver"
+            src="/jump-diver.webp"
+            width="475"
+            height="762"
+            loading="lazy"
+            alt="A skydiver, arms spread wide, falling away from the plane with the ride’s route trailing behind"
           />
         </div>
       </section>
