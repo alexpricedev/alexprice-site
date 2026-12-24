@@ -3,7 +3,11 @@ import { Layout } from "@server/components/layouts";
 // One screen, and no client JavaScript: the words resize on hover in CSS alone
 // (pages/home.css). The source order is the reading order on a phone.
 export const Home = () => (
-  <Layout title="Alex Price" page="home" canonicalPath="/">
+  <Layout
+    title="Alex Price · Ecologi co-founder, software studio and coaching"
+    page="home"
+    canonicalPath="/"
+  >
     <main className="landing">
       <div className="poster">
         <h1 className="signature">Alex Price</h1>

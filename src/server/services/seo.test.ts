@@ -128,6 +128,8 @@ describe("generated artefacts follow the resolved origin", () => {
     expect(graph[1]["@type"]).toBe("Person");
     expect(graph[1]["@id"]).toBe("https://example.com/#person");
     expect(graph[1].url).toBe("https://example.com/");
-    expect(graph[1].image).toBe("https://example.com/og-image.png");
+    expect(graph[1].image).toBe("https://example.com/alex-price.webp");
+    expect(graph[1].worksFor["@id"]).toBe(graph[2]["@id"]);
+    expect(graph[3].founder["@id"]).toBe(graph[1]["@id"]);
   });
 });

@@ -118,7 +118,8 @@ Merging to `main` runs CI and then deploys production to chptrs-1 with Kamal
 `/health` check and the environment; the `Dockerfile` builds the image on the Bun
 version in `.bun-version`.
 
-To let search engines in, set `ALLOW_INDEXING: "true"` in `config/deploy.yml`.
+`ALLOW_INDEXING: "true"` in `config/deploy.yml` is what lets search engines in.
+Remove it to put the whole site back to `noindex`.
 
 ## Upgrading Billet
 

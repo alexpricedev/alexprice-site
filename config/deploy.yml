@@ -42,7 +42,7 @@ env:
     PORT: 3000
     APP_URL: https://alexprice.dev
     TRUST_PROXY: "true"                    # kamal-proxy sets X-Forwarded-For
-    # ALLOW_INDEXING: "true"               # Off on Railway too: set it to let search engines in
+    ALLOW_INDEXING: "true"                 # Lets search engines in; without it every page says noindex
 
 # Old containers are kept so `kamal rollback <version>` can switch back.
 retain_containers: 5

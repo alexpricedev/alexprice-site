@@ -29,7 +29,7 @@ const PROJECTS = [
 
 export const About = () => (
   <Layout
-    title="About Alex Price"
+    title="About Alex Price · Ecologi co-founder and former CTO"
     description="Alex Price co-founded Ecologi and took it from zero to £20M a year. Now he coaches, builds side projects and travels full time."
     page="about"
     canonicalPath="/about"

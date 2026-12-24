@@ -35,7 +35,7 @@ export const indexingAllowed = (): boolean =>
 
 export const SITE_NAME = "Alex Price";
 export const SITE_DESCRIPTION =
-  "Alex Price builds software with early-stage founders at CHPTRS, and coaches people one to one who are building their own with AI.";
+  "Alex Price co-founded Ecologi. Now he builds software with early-stage founders at CHPTRS, and coaches people one to one who are building their own with AI.";
 
 // Public, indexable routes included in the sitemap. Kept in sync with the route
 // table in routes/app.tsx by a drift test, so a new page can't silently go
@@ -157,9 +157,11 @@ export const buildWebManifest = (): string =>
     ],
   });
 
-// Site-level JSON-LD (WebSite + Person) injected into every public page's
-// <head>. Gives search engines and AI agents a machine-readable description of
-// the site using the schema.org vocabulary.
+// Site-level JSON-LD injected into every public page's <head>. Gives search
+// engines and AI agents a machine-readable description of the site using the
+// schema.org vocabulary. Alex Price is a common name, so the companies and
+// profiles are here to say which one this is. CHPTRS's @id is the one its own
+// site uses, so the two graphs describe the same organisation.
 export const siteStructuredData = (): string => {
   const site = siteUrl();
 
@@ -179,7 +181,26 @@ export const siteStructuredData = (): string => {
         "@id": `${site}/#person`,
         name: SITE_NAME,
         url: `${site}/`,
-        image: absolute("/og-image.png"),
+        image: absolute("/alex-price.webp"),
+        description: SITE_DESCRIPTION,
+        jobTitle: "Software developer and coach",
+        worksFor: { "@id": "https://chptrs.tech/#organization" },
+        sameAs: [
+          "https://www.linkedin.com/in/alexpricecto/",
+          "https://github.com/alexpricedev",
+        ],
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://chptrs.tech/#organization",
+        name: "CHPTRS",
+        url: "https://chptrs.tech/",
+      },
+      {
+        "@type": "Organization",
+        name: "Ecologi",
+        url: "https://ecologi.com",
+        founder: { "@id": `${site}/#person` },
       },
     ],
   });
