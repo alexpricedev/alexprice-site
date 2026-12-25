@@ -2,22 +2,22 @@ import { Layout } from "@server/components/layouts";
 
 const PROJECTS = [
   {
-    name: "Airlock",
+    name: "Glassbase",
     description:
-      "The changelog you can play. Watch what changed in your app, before and after, as each person who uses it.",
-    href: "https://airlock.build",
-  },
-  {
-    name: "BilletDB",
-    description:
-      "A backend for your artefacts. Give something you made with Claude or ChatGPT a real database and a link of its own.",
-    href: "https://billetdb.com",
+      "A backend for your artefacts. Give something you made with Claude or ChatGPT a real database, a link of its own and people you invite by email.",
+    href: "https://glassbase.dev",
   },
   {
     name: "Billet",
     description:
       "The open-source TypeScript starter that keeps coding agents on the rails. This site is built on it.",
     href: "https://billet.alexprice.dev",
+  },
+  {
+    name: "Airlock",
+    description:
+      "The changelog you can play. Watch what changed in your app, before and after, as each person who uses it.",
+    href: "https://airlock.build",
   },
   {
     name: "Oversight",
