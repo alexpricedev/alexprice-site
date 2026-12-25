@@ -65,7 +65,7 @@ describe("About", () => {
   test("links to each side project, to coaching and home", () => {
     for (const href of [
       "https://airlock.build",
-      "https://billetdb.com",
+      "https://glassbase.dev",
       "https://billet.alexprice.dev",
       "https://github.com/alexpricedev/oversight",
       "mailto:alex@chptrs.tech?subject=Coaching",

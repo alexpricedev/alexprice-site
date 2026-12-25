@@ -172,7 +172,11 @@
   font-variation-settings: "wdth" var(--wide, 98);
 }
 
-/* The longest name: any wider and it runs into its description, or off a phone. */
+/* The longest names: any wider and they run into their descriptions, or off a phone. */
+.glassbase {
+  --wide: 77;
+}
+
 .oversight {
   --wide: 80;
 }
