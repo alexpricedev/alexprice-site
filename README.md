@@ -74,7 +74,7 @@ src/
       home.css              the home page
       about.css             the About page
       error.css             404 / 500 / 503
-public/                     favicons, og-image, logo (served from disk)
+public/                     favicons, share picture, logo (served from disk)
 ```
 
 ## How a request flows

@@ -93,7 +93,9 @@ describe("generated artefacts follow the resolved origin", () => {
     process.env.APP_URL = "https://example.com";
     delete process.env.SITE_URL;
 
-    expect(absolute("/og-image.png")).toBe("https://example.com/og-image.png");
+    expect(absolute("/share-alex-price.png")).toBe(
+      "https://example.com/share-alex-price.png",
+    );
   });
 
   test("the sitemap lists locs under it", () => {

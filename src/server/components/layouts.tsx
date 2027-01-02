@@ -133,13 +133,16 @@ export function Layout({
         />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={absolute("/og-image.png")} />
+        <meta property="og:image" content={absolute("/share-alex-price.png")} />
         <meta property="og:url" content={canonicalUrl(canonicalPath)} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={absolute("/og-image.png")} />
+        <meta
+          name="twitter:image"
+          content={absolute("/share-alex-price.png")}
+        />
         {!blocksIndexing(noindex) && (
           <script
             type="application/ld+json"
